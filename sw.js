@@ -1,4 +1,7 @@
-const CACHE = 'juzamma-v2';
+const CACHE = 'juzamma-v3';
+const SURAHS = ['001','078','079','080','081','082','083','084','085','086','087','088','089','090',
+  '091','092','093','094','095','096','097','098','099','100','101','102','103','104','105','106',
+  '107','108','109','110','111','112','113','114'];
 const CORE = [
   './',
   './index.html',
@@ -6,14 +9,8 @@ const CORE = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './audio/001.mp3', './audio/078.mp3', './audio/079.mp3', './audio/080.mp3', './audio/081.mp3',
-  './audio/082.mp3', './audio/083.mp3', './audio/084.mp3', './audio/085.mp3', './audio/086.mp3',
-  './audio/087.mp3', './audio/088.mp3', './audio/089.mp3', './audio/090.mp3', './audio/091.mp3',
-  './audio/092.mp3', './audio/093.mp3', './audio/094.mp3', './audio/095.mp3', './audio/096.mp3',
-  './audio/097.mp3', './audio/098.mp3', './audio/099.mp3', './audio/100.mp3', './audio/101.mp3',
-  './audio/102.mp3', './audio/103.mp3', './audio/104.mp3', './audio/105.mp3', './audio/106.mp3',
-  './audio/107.mp3', './audio/108.mp3', './audio/109.mp3', './audio/110.mp3', './audio/111.mp3',
-  './audio/112.mp3', './audio/113.mp3', './audio/114.mp3'
+  ...SURAHS.map(s => `./audio/${s}.mp3`),
+  ...SURAHS.map(s => `./audio/husary/${s}.mp3`)
 ];
 
 self.addEventListener('install', (e) => {
