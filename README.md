@@ -6,4 +6,4 @@ Suara surat lain diputar dari EveryAyah.com, dan bisa disimpan ke HP lewat tombo
 
 Dibuka di: https://nurhudafaizal-hub.github.io/hafalan_anak/
 
-Sumber: teks Arab mushaf Hafs KFGQPC (Quranpedia.net), terjemahan Kementerian Agama RI (QuranEnc.com), murattal EveryAyah.com.
+Sumber: teks Arab mushaf Hafs KFGQPC (Quranpedia.net), terjemahan Kementerian Agama RI (QuranEnc.com), tafsir Al-Mukhtashar terjemahan Indonesia V1.0.0 (QuranEnc.com), murattal EveryAyah.com.

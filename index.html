@@ -39,6 +39,14 @@ header.top h1{font-size:22px;margin:0;line-height:1.1;flex:1;font-weight:800}
 header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #voicebtn{white-space:nowrap;min-height:44px;flex:none}
 @media(max-width:640px){header.top .wrap{gap:8px;padding:0 10px}header.top h1{font-size:18px;white-space:normal}header.top .pill{padding:6px 11px;font-size:15px}#voicebtn .lg{display:none}}
+.mbox{background:var(--sky2);border-radius:18px;padding:12px 16px;margin:10px 0}
+.mbox.arti{background:light-dark(#fde6f0,#4a2350)}
+.mbox h4{margin:0 0 4px;font-size:17px;line-height:1.2}
+.mbox p{margin:0;max-width:68ch}.mbox.arti p{font-size:19px;font-weight:500}
+.tfx.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.mbox .btn{background:var(--card);margin-top:10px}
+.opt.idt{text-align:start;padding:12px 16px}
+#pn{scroll-margin-top:76px}
 /* hero */
 .hero{background:var(--sky);position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:16px;padding-top:12px}
@@ -73,6 +81,7 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jt{font-size:20px;margin:18px 0 10px;font-weight:800}
 .toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 18px;z-index:20;text-align:center;font-weight:700}
 /* surah page */
+
 .shead{background:var(--sand);color:#3a2a10;padding:18px 0 22px}
 .shead .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .shead .big{font-family:"Amiri Quran",serif;font-size:44px;line-height:1.4;direction:rtl}
@@ -84,6 +93,7 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .act svg{grid-row:span 2;width:48px;height:48px}
 .act b{font-size:18px;line-height:1.1}
 .act span{font-size:14px;color:var(--soft)}
+@media(max-width:640px){.acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.act{grid-template-columns:36px minmax(0,1fr);padding:10px;gap:2px 8px;align-content:start}.act svg{width:36px;height:36px;grid-row:auto}.act b{font-size:16px}.act>span{grid-column:1/-1;font-size:13px;line-height:1.35}}
 .panel{background:var(--card);border-radius:26px;padding:18px;border:3px solid var(--line);margin-bottom:40px}
 .basm{text-align:center;color:var(--soft)}
 .ayah{border-radius:18px;padding:10px 14px;margin:8px 0;border:2px solid transparent}
@@ -150,7 +160,7 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:14px}
   <span class="pill" title="Total bintang"><span class="star">★</span><span id="tot">0</span></span>
 </div></header>
 <main id="app"><p class="wrap" style="padding:30px 16px">Memuat…</p></main>
-<footer><div class="wrap">Teks Arab: mushaf Hafs KFGQPC melalui Quranpedia.net. Terjemahan Indonesia: Kementerian Agama RI melalui QuranEnc.com. Murattal: EveryAyah.com. Progres tersimpan di perangkat ini.</div></footer>
+<footer><div class="wrap">Teks Arab: mushaf Hafs KFGQPC melalui Quranpedia.net. Terjemahan Indonesia: Kementerian Agama RI melalui QuranEnc.com. Tafsir: terjemahan Indonesia Al-Mukhtashar V1.0.0, QuranEnc.com. Murattal: EveryAyah.com. Progres tersimpan di perangkat ini.</div></footer>
 <div class="conf" id="conf"></div>
 <audio id="au" preload="none"></audio>
 <script>
@@ -174,14 +184,19 @@ const inJuz=j=>{const out=[];S.forEach(s=>{const ps=s.p.map((_,i)=>i).filter(i=>
  if(j===30){out.reverse();out.unshift({n:1,ps:[0]})}return out};
 /* the artifact edition ships all text as one file; the installable edition loads (and caches) one file per surah */
 let ALL;
+let ALLT;const TF={};
+const loadTafsir=n=>TF[n]?Promise.resolve():!REMOTE?(ALLT=ALLT||fetch('tafsir/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>d.forEach((v,i)=>TF[i+1]=v)).catch(e=>{ALLT=null;throw e})):fetch(`tafsir/${pad(n)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TF[n]=d});
 const load=n=>TXT[n]?Promise.resolve():!REMOTE?(ALL=ALL||fetch('data/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>d.forEach((v,i)=>TXT[i+1]=v)).catch(e=>{ALL=null;throw e})):fetch(`data/${pad(n)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TXT[n]=d});
 const MODES=[
  {k:'learn',t:'Dengar & Hafal',d:'Baca per ayat, ulangi, lalu tutup teks',c:'#4aa8ff'},
+ {k:'mean',t:'Arti & Tafsir',d:'Pahami isi setiap ayat',c:'#e0559a'},
  {k:'next',t:'Sambung Ayat',d:'Pilih ayat yang datang berikutnya',c:'#ff5d3a'},
  {k:'fill',t:'Lengkapi Kata',d:'Temukan kata yang hilang',c:'#18a058'},
  {k:'words',t:'Susun Kata',d:'Satu halaman penuh, nyawa & combo',c:'#9b5cff'},
- {k:'order',t:'Susun Ayat',d:'Urutkan ayat dari awal',c:'#f4a100'}];
-const MAXS=1+4*3;
+ {k:'order',t:'Susun Ayat',d:'Urutkan ayat dari awal',c:'#f4a100'},
+ {k:'guess',t:'Tebak Arti',d:'Cocokkan ayat dengan artinya',c:'#0f9fa8'}];
+const READ=k=>k==='learn'||k==='mean';           // reading activities: 1 star, games: 3
+const MAXS=MODES.reduce((a,m)=>a+(READ(m.k)?1:3),0);
 let P={stars:{},last:null,voice:'alafasy',juz:30};
 try{P=Object.assign(P,JSON.parse(localStorage.getItem('hafalan.v1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('hafalan.v1',JSON.stringify(P))}catch(e){}};
@@ -273,6 +288,8 @@ const icon={
  next:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><rect x="11" y="15" width="16" height="8" rx="3" fill="#fff"/><rect x="21" y="27" width="16" height="8" rx="3" fill="#fff" opacity=".7"/><path d="M19 23v6h2" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
  fill:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><rect x="10" y="20" width="8" height="8" rx="2" fill="#fff"/><rect x="20" y="20" width="8" height="8" rx="2" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 2"/><rect x="30" y="20" width="8" height="8" rx="2" fill="#fff"/></svg>`,
  words:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><rect x="11" y="13" width="11" height="9" rx="2" fill="#fff"/><rect x="26" y="13" width="11" height="9" rx="2" fill="#fff" opacity=".7"/><rect x="18" y="26" width="13" height="9" rx="2" fill="#fff"/></svg>`,
+ mean:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><path d="M12 13h24a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H25l-7 6v-6h-6a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3z" fill="#fff"/><path d="M15 19h18M15 25h12" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+ guess:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><path d="M17.5 19a6.5 6.5 0 1 1 9.6 5.7c-2 1.1-3.1 2.2-3.1 4.6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="36" r="2.7" fill="#fff"/></svg>`,
  order:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><rect x="13" y="12" width="22" height="6" rx="3" fill="#fff"/><rect x="13" y="21" width="22" height="6" rx="3" fill="#fff" opacity=".8"/><rect x="13" y="30" width="22" height="6" rx="3" fill="#fff" opacity=".6"/></svg>`};
 
 const hero=`<svg viewBox="0 0 420 260" role="img" aria-label="Burung hantu kecil membaca Al-Qur'an di atas bukit pasir">
@@ -356,14 +373,14 @@ function parts(s){
 
 function surah(s){
  const o=P.stars[s.key]||{};
- const stars=(k)=>{const m=k==='learn'?1:3,v=o[k]||0;return '★'.repeat(v)+'☆'.repeat(m-v)};
- const mode=V.mode||'learn';
+ const stars=(k)=>{const m=READ(k)?1:3,v=o[k]||0;return '★'.repeat(v)+'☆'.repeat(m-v)};
+ const mode=READ(V.mode)?V.mode:'learn';
  app.innerHTML=`<section class="shead"><div class="wrap"><div class="big">${esc(s.ar)}</div>
   <div><h2>${esc(s.la)}</h2><p>${multi(s.n)?`Bagian ${s.part+1} · ayat ${s.o+1}–${s.o+s.v.length}`:`${esc(s.id)} · ${s.v.length} ayat`} · <span>★ ${sStars(s.key)}/${MAXS}</span></p></div></div></section>
   <div class="wrap"><div class="acts">${MODES.map(m=>`<button class="act ${m.k===mode?'on':''}" data-m="${m.k}">${icon[m.k](m.c)}<b>${m.t}</b><span><span class="star">${stars(m.k)}</span> ${m.d}</span></button>`).join('')}</div>
   <div class="panel" id="pn"></div></div>`;
- app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m==='learn'){V.mode='learn';render()}else{V.mode=b.dataset.m;startGame(s,b.dataset.m)}});
- learn(s,$('#pn'));
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(READ(b.dataset.m)){stopAu();V.mode=b.dataset.m;render();$('#pn').scrollIntoView({block:'start',behavior:'smooth'})}else{V.mode=b.dataset.m;startGame(s,b.dataset.m)}});
+ (mode==='mean'?mean:learn)(s,$('#pn'));
 }
 
 /* ---- learn mode ---- */
@@ -399,6 +416,34 @@ function learn(s,pn){
  on('fin',()=>{give(s.key,'learn',1);V={view:'res',n:s.n,p:s.part,mode:'learn',got:1,max:1};render();window.scrollTo(0,0)});
 }
 
+/* ---- arti & tafsir: one ayah at a time ---- */
+let M={i:0,open:false,lat:false};
+function mean(s,pn){
+ if(M.k!==s.key)M={...M,k:s.key,i:0,open:false};
+ const v=s.v[M.i],a=s.o+M.i,last=M.i===s.v.length-1,tf=TF[s.n];
+ let body='<p class="note">Memuat tafsir…</p>',head='Tafsir';
+ if(tf){const x=tf[a];let lo=a,hi=a;while(lo>0&&tf[lo-1]===x&&s.full[lo-1][0]!==v[0])lo--;while(hi<s.c-1&&tf[hi+1]===x&&s.full[hi+1][0]!==v[0])hi++;
+  if(hi>lo)head=`Tafsir ayat ${lo+1}–${hi+1}`;
+  const long=x.length>320&&!M.open;
+  body=`<p class="tfx ${long?'cut':''}">${esc(x)}</p>${long?'<button class="btn" id="more">Baca selengkapnya</button>':''}`}
+ pn.innerHTML=`<div class="ctrl">${canPlay(s.n)?`<button class="btn pri" id="mp">▶ Dengar ayat ${a+1}</button>`:''}
+  <button class="btn tog" id="ml" aria-pressed="${M.lat}">Latin</button><span class="note">Ayat ${M.i+1} dari ${s.v.length}</span></div>
+  <div class="ayah cur"><p class="ar"><span class="nb">${a+1}</span>${esc(v[0])}</p>${M.lat?`<div class="tr">${esc(v[1])}</div>`:''}</div>
+  <div class="mbox arti"><h4>Arti</h4><p>${esc(v[2])}</p></div>
+  <div class="mbox"><h4>${head}</h4><div id="tb">${body}</div></div>
+  <p class="note">Tafsir Al-Mukhtashar, dari QuranEnc.com. Bahasanya untuk orang dewasa, jadi baca dan ceritakan bersama ayah, ibu, atau guru.</p>
+  <div class="ctrl" style="justify-content:space-between;margin-top:14px">
+   <button class="btn" id="mv" ${M.i===0?'disabled':''}>‹ Sebelumnya</button>
+   ${last?'<button class="btn pri" id="mf">Selesai ★</button>':'<button class="btn pri" id="mx">Berikutnya ›</button>'}</div>`;
+ const on=(id,f)=>{const b=pn.querySelector('#'+id);if(b)b.onclick=f};
+ const step=d=>{stopAu();M.i+=d;M.open=false;mean(s,pn);pn.scrollIntoView({block:'start',behavior:'smooth'})};
+ on('mp',()=>play(s.n,a+1,1));on('ml',()=>{M.lat=!M.lat;mean(s,pn)});on('more',()=>{M.open=true;mean(s,pn)});
+ on('mv',()=>step(-1));on('mx',()=>step(1));
+ on('mf',()=>{M.i=0;give(s.key,'mean',1);go({view:'res',n:s.n,p:s.part,mode:'mean',got:1,max:1})});
+ if(!tf)loadTafsir(s.n).then(()=>{if(pn.isConnected)mean(s,pn)},()=>{const e=pn.querySelector('#tb');if(!e)return;
+  e.innerHTML='<p class="note">Tafsir belum bisa dibuka. Cek internet, lalu coba lagi.</p><button class="btn" id="tr">Coba lagi</button>';e.querySelector('#tr').onclick=()=>mean(s,pn)});
+}
+
 function give(n,k,v){P.stars[n]=P.stars[n]||{};if((P.stars[n][k]||0)<v){P.stars[n][k]=v;save();return true}return false}
 
 /* ---- games ---- */
@@ -413,6 +458,12 @@ function startGame(s,k){
    const cand=shuf(s.v.map((v,i)=>i).filter(i=>words(s.v[i][0]).length>=2));
    for(let j=0;j<Math.min(5,cand.length);j++){const i=cand[j],w=words(s.v[i][0]),wi=rnd(w.length);
    const dis=shuf(all.filter(x=>x!==w[wi])).slice(0,3);qs.push({i,w,wi,opts:shuf([w[wi],...dis])})}}
+ if(k==='guess'){const F=s.full,lo=Math.max(0,s.o-12),hi=Math.min(F.length,s.o+n+12),near=[...Array(hi-lo).keys()].map(x=>x+lo);
+   const used=new Set(),picks=shuf([...Array(n).keys()]).filter(i=>!used.has(s.v[i][0])&&used.add(s.v[i][0])).slice(0,5);
+   picks.forEach((i,j)=>{const ans=s.o+i,ar=new Set([F[ans][0]]),id=new Set([F[ans][2]]);
+    const others=shuf(near).filter(x=>!ar.has(F[x][0])&&!id.has(F[x][2])&&ar.add(F[x][0])&&id.add(F[x][2])).slice(0,2);
+    const opts=shuf([ans,...others]),rev=j%2===1;       // odd questions: meaning first, pick the ayah
+    qs.push({i,ans,opts,rev,txt:clip(opts.map(x=>F[x][rev?0:2]),rev?9:18)})})}
  if(k==='words'){
    const allW=[];s.v.forEach((v,ai)=>{words(v[0]).forEach(w=>allW.push({w,ai}))});
    G={k,allW,idx:0,hearts:5,score:0,combo:0,lock:false,opts:null,showLat:true};
@@ -438,6 +489,13 @@ function game(s){
   <div class="opts">${q.opts.map((o,x)=>`<button class="opt" data-o="${o}"><span class="ar">${esc(q.txt[x])}</span></button>`).join('')}</div>`;
   bindAu(q.i);
   g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(G.lock)return;if(+b.dataset.o===q.ans){b.classList.add('ok');ok();play(s.n,q.ans+1,1)}else bad(b)});
+ }
+ if(G.k==='guess'){
+  g.innerHTML=(q.rev?`<p class="q">Ayat mana yang artinya begini?</p><div class="mbox arti"><p>${esc(s.v[q.i][2])}</p></div>`
+   :`<p class="q">Apa arti ayat ini?</p><div class="ayah cur"><p class="ar"><span class="nb">${N(q.i)}</span>${esc(s.v[q.i][0])}</p></div><div class="ctrl">${au1(q.i)}</div>`)
+   +`<div class="opts">${q.opts.map((o,x)=>`<button class="opt ${q.rev?'':'idt'}" data-o="${o}">${q.rev?`<span class="ar">${esc(q.txt[x])}</span>`:esc(q.txt[x])}</button>`).join('')}</div>`;
+  bindAu(q.i);
+  g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(G.lock)return;if(+b.dataset.o===q.ans){b.classList.add('ok');ok();if(q.rev)play(s.n,N(q.i),1)}else bad(b)});
  }
  if(G.k==='fill'){
   g.innerHTML=`<p class="q">Kata apa yang hilang di ayat ${N(q.i)}?</p>
@@ -519,7 +577,7 @@ function mushafFinish(s){
 }
 function result(s){
  const m=MODES.find(x=>x.k===V.mode);
- const msg=V.max===1?`MasyaAllah, kamu sudah selesai membaca ${multi(s.n)?'bagian':'seluruh surat'} ini! Sekarang coba permainannya.`:
+ const msg=V.mode==='mean'?`MasyaAllah, kamu sudah belajar arti ${multi(s.n)?'bagian':'surat'} ini! Coba permainan Tebak Arti, yuk.`:V.max===1?`MasyaAllah, kamu sudah selesai membaca ${multi(s.n)?'bagian':'seluruh surat'} ini! Sekarang coba permainannya.`:
   V.got===3?'MasyaAllah, sempurna! Tanpa salah sama sekali.':V.got===2?`Hebat! Hanya ${V.miss} kali salah. Coba lagi untuk 3 bintang?`:'Bagus, terus berlatih ya! Ulangi bagian "Dengar & Hafal" dulu kalau perlu.';
  app.innerHTML=`<div class="wrap" style="padding-top:20px"><div class="panel res">
   <p class="q">${m.t} · ${esc(partName(s.n,s.part))}</p>
