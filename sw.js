@@ -1,4 +1,4 @@
-const CACHE = 'quran-v6';        // app shell + text; bump on every release
+const CACHE = 'quran-v7';        // app shell + text; bump on every release
 const AUDIO = 'audio-lokal-v1';  // bundled recitation (Al-Fatihah + Juz 'Amma); survives releases
 const VAULT = 'murattal-v1';     // recitation the user saved from the surah page; never deleted here
 const KEEP = [CACHE, AUDIO, VAULT];

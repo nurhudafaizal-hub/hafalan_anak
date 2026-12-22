@@ -172,7 +172,9 @@ const unit=(n,p)=>{const s=BY[n],o=s.p[p],e=partEnd(n,p);return{...s,part:p,key:
 const partName=(n,p)=>multi(n)?`${BY[n].la} · Bagian ${p+1}`:BY[n].la;
 const inJuz=j=>{const out=[];S.forEach(s=>{const ps=s.p.map((_,i)=>i).filter(i=>juzOf(s.n,s.p[i]+1)===j);if(ps.length)out.push({n:s.n,ps})});
  if(j===30){out.reverse();out.unshift({n:1,ps:[0]})}return out};
-const load=n=>TXT[n]?Promise.resolve():fetch(`data/${pad(n)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TXT[n]=d});
+/* the artifact edition ships all text as one file; the installable edition loads (and caches) one file per surah */
+let ALL;
+const load=n=>TXT[n]?Promise.resolve():!REMOTE?(ALL=ALL||fetch('data/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>d.forEach((v,i)=>TXT[i+1]=v)).catch(e=>{ALL=null;throw e})):fetch(`data/${pad(n)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TXT[n]=d});
 const MODES=[
  {k:'learn',t:'Dengar & Hafal',d:'Baca per ayat, ulangi, lalu tutup teks',c:'#4aa8ff'},
  {k:'next',t:'Sambung Ayat',d:'Pilih ayat yang datang berikutnya',c:'#ff5d3a'},
