@@ -305,7 +305,7 @@ const openUnit=(n,p)=>{P.last=keyOf(n,p);save();go({view:'surah',n,p})};
 function lastUnit(){const[n,p]=String(P.last??'').split(':').map(Number);return BY[n]&&BY[n].p[p||0]!==undefined?{n,p:p||0}:null}
 let FIND='';
 function home(){
- $('#ttl').textContent="Petualangan Al-Qur'an";
+ $('#ttl').innerHTML=`Petualangan <span style="white-space:nowrap">Al-Qur'an</span>`;
  let cur=lastUnit();const started=!!cur;
  if(!cur){const f=inJuz(30).find(x=>sStars(x.n)<MAXS);cur=f?{n:f.n,p:0}:{n:67,p:0}}
  const card=({n,ps})=>{const s=BY[n],max=ps.length*MAXS,st=pStars(n,ps),whole=ps.length===s.p.length;
