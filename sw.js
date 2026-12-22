@@ -1,4 +1,4 @@
-const CACHE = 'quran-v7';        // app shell + text; bump on every release
+const CACHE = 'quran-v8';        // app shell + text; bump on every release
 const AUDIO = 'audio-lokal-v1';  // bundled recitation (Al-Fatihah + Juz 'Amma); survives releases
 const VAULT = 'murattal-v1';     // recitation the user saved from the surah page; never deleted here
 const KEEP = [CACHE, AUDIO, VAULT];
@@ -7,30 +7,34 @@ const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './ico
   ...range(1, 114).map((s) => `./data/${s}.json`)];
 const SOUND = ['001', ...range(78, 114)].flatMap((s) => [`./audio/${s}.mp3`, `./audio/husary/${s}.mp3`]);
 
-async function addAll(cache, urls, reuse) {
-  const q = urls.slice();
-  const work = async () => {
-    while (q.length) {
-      const url = q.shift();
-      try {
-        if (reuse) {
-          if (await cache.match(url)) continue;
-          const old = await caches.match(url);   // already downloaded by an earlier version
-          if (old) { await cache.put(url, old); continue; }
-        }
-        await cache.add(reuse ? url : new Request(url, { cache: 'no-cache' }));
-      } catch (err) { if (!reuse) throw err; /* sound: fetched on demand later */ }
-    }
-  };
+async function each(urls, fn) {
+  const q = urls.slice(), work = async () => { while (q.length) await fn(q.shift()); };
   await Promise.all([work(), work(), work(), work()]);
 }
 
+// Install only the shell and text (about 3 MB), so an update shows up quickly even on a slow connection.
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil((async () => {
-    await addAll(await caches.open(CACHE), SHELL, false);
-    await addAll(await caches.open(AUDIO), SOUND, true);
+    const shell = await caches.open(CACHE), audio = await caches.open(AUDIO);
+    await each(SHELL, async (u) => { if (!await shell.match(u)) await shell.add(new Request(u, { cache: 'no-cache' })); });
+    // Keep recitation that an earlier version already downloaded.
+    await each(SOUND, async (u) => {
+      if (await audio.match(u)) return;
+      const old = await caches.match(u);
+      if (old) await audio.put(u, old).catch(() => {});
+    });
   })());
+});
+
+// The page asks for the bundled recitation once it is open; an interrupted download resumes next time.
+let filling = null;
+self.addEventListener('message', (e) => {
+  if (e.data !== 'sound') return;
+  filling = filling || caches.open(AUDIO)
+    .then((c) => each(SOUND, async (u) => { if (!await c.match(u)) await c.add(u).catch(() => {}); }))
+    .finally(() => { filling = null; });
+  e.waitUntil(filling);
 });
 
 self.addEventListener('activate', (e) => {
