@@ -1,6 +1,9 @@
-# Hafalan Anak - Petualangan Juz 'Amma
+# Hafalan Anak - Petualangan Al-Qur'an
 
-Game hafalan Al-Qur'an untuk anak (Al-Fatihah + Juz 'Amma), dengan audio murattal dan transliterasi latin.
-Bisa dipasang ke layar utama HP dan dimainkan sepenuhnya offline setelah dibuka sekali.
+Game hafalan Al-Qur'an untuk anak: 114 surat (30 juz), dengan audio murattal dan transliterasi latin.
+Bisa dipasang ke layar utama HP. Semua teks, serta suara Al-Fatihah dan Juz 'Amma, bisa dipakai offline setelah dibuka sekali.
+Suara surat lain diputar dari EveryAyah.com, dan bisa disimpan ke HP lewat tombol "Simpan suara".
 
 Dibuka di: https://nurhudafaizal-hub.github.io/hafalan_anak/
+
+Sumber: teks Arab mushaf Hafs KFGQPC (Quranpedia.net), terjemahan Kementerian Agama RI (QuranEnc.com), murattal EveryAyah.com.
