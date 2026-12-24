@@ -1,13 +1,13 @@
 {
-  "name": "Petualangan Al-Qur'an",
-  "short_name": "Hafalan",
-  "description": "Game hafalan Al-Qur'an untuk anak: 114 surat, 30 juz, dengan audio murattal dan latin.",
+  "name": "لعبة حافظ القرآن",
+  "short_name": "حافظ القرآن",
+  "description": "Permainan Hafidz Qur'an: game hafalan Al-Qur'an untuk anak: 114 surat, 30 juz, dengan audio murattal dan latin.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fff8ea",
-  "theme_color": "#9fdcff",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "id",
   "icons": [
     {

@@ -3,44 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Petualangan Al-Qur'an</title>
+<title>لعبة حافظ القرآن</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#9fdcff">
+<meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Hafalan">
+<meta name="apple-mobile-web-app-title" content="حافظ القرآن">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Amiri Quran";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light dark;
---sky:light-dark(#9fdcff,#241a4f);--sky2:light-dark(#c9ecff,#2f2463);
---sand:light-dark(#ffd27a,#c98f3e);--dune:light-dark(#f4b54f,#9a6a2c);
---bg:light-dark(#fff8ea,#1a1438);--card:light-dark(#ffffff,#2a2157);
---ink:light-dark(#2b2250,#fff6e4);--soft:light-dark(#6b6290,#c9c0ea);
---coral:#ff5d3a;--coral2:light-dark(#e9431f,#ff7a5c);--gold:#ffc21a;--ok:light-dark(#18a058,#4ade80);
---line:light-dark(#efe2c6,#3d3277)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* light only, on purpose: the page is white paper in every device theme */
+:root{color-scheme:light;
+--sky:#fff;--sky2:#e9f5ef;--sand:#ffe3a1;--head:#eaf6f0;
+--bg:#fdfdfb;--card:#fff;--ink:#1d2b2a;--soft:#5b6a68;
+--pri:#0b7a5c;--pri2:#075641;--coral:#e8502f;--coral2:#c13c1f;--gold:#f0a800;--ok:#138a4b;--line:#e4e6e0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) url(data:image/png;base64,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);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+button:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
 .ar{font-family:"Amiri Quran","Amiri","Scheherazade New",serif;direction:rtl;font-size:clamp(28px,6vw,38px);line-height:2.1;font-weight:400}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-header.top{background:var(--sky);position:sticky;top:0;z-index:5}
+header.top{background:var(--sky);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 header.top h1{font-size:22px;margin:0;line-height:1.1;flex:1;font-weight:800}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:800}
+.pill{border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:800}
 .star{color:var(--gold)}
-.back{background:var(--card);border-radius:14px;min-width:44px;height:44px;font-size:22px;font-weight:800}
+.back{border:1px solid var(--line);background:var(--card);border-radius:14px;min-width:44px;height:44px;font-size:22px;font-weight:800}
 header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #voicebtn{white-space:nowrap;min-height:44px;flex:none}
 @media(max-width:640px){header.top .wrap{gap:8px;padding:0 10px}header.top h1{font-size:18px;white-space:normal}header.top .pill{padding:6px 11px;font-size:15px}#voicebtn .lg{display:none}}
 .mbox{background:var(--sky2);border-radius:18px;padding:12px 16px;margin:10px 0}
-.mbox.arti{background:light-dark(#fde6f0,#4a2350)}
+.mbox.arti{background:#fde6f0}
 .mbox h4{margin:0 0 4px;font-size:17px;line-height:1.2}
 .mbox p{margin:0;max-width:68ch}.mbox.arti p{font-size:19px;font-weight:500}
 .tfx.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
@@ -48,15 +45,19 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .opt.idt{text-align:start;padding:12px 16px}
 #pn{scroll-margin-top:76px}
 /* hero */
-.hero{background:var(--sky);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:16px;padding-top:12px}
-.hero h2{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:8px 0 10px;font-weight:800}
-.hero p{margin:0 0 18px;color:var(--ink);max-width:34ch}
-.hero svg{width:100%;height:auto;display:block}
-.cta{background:var(--coral);color:#fff;border-radius:18px;padding:12px 22px;font-weight:800;font-size:19px;box-shadow:0 5px 0 var(--coral2);margin-bottom:28px}
-.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--coral2)}
-.ground{height:26px;background:var(--sand)}
-@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:230px;margin-top:-10px}.cta{margin-bottom:8px}}
+.hero{padding:26px 0 6px;text-align:center}
+.hero .nm{font-family:"Amiri Quran","Amiri",serif;direction:rtl;font-size:clamp(42px,10vw,76px);line-height:1.75;margin:0 0 10px;color:var(--pri2);font-weight:400}
+.hero h2{font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0 0 6px;font-weight:800}
+.hero p{margin:0 auto 18px;color:var(--soft);max-width:44ch}
+.cta{background:var(--pri);color:#fff;border-radius:18px;padding:12px 24px;font-weight:800;font-size:19px;box-shadow:0 5px 0 var(--pri2);margin-bottom:28px}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--pri2)}
+.kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 8px 14px;display:flex;flex-direction:column;box-shadow:0 1px 2px #1d2b2a14,0 10px 22px -12px #1d2b2a40;transition:transform .15s}
+.kid:hover{transform:translateY(-4px)}
+.kid svg{width:100%;height:auto;display:block;border-radius:16px;margin-bottom:10px}
+.kid b{font-size:19px;line-height:1.15}
+.kid span{font-size:14px;line-height:1.3;color:var(--soft);padding:2px 6px 0}
+@media(max-width:700px){.kids{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hero{padding-top:14px}.cta{margin-bottom:22px}}
 /* map */
 .sec{padding:26px 0 40px}
 .sec h3{font-size:26px;margin:0 0 4px;line-height:1.1}
@@ -70,26 +71,26 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sv .mt{font-size:13px;color:var(--soft)}
 .sv .st{font-size:15px;letter-spacing:1px}
 .sv.done{border-color:var(--gold)}
-.sv.rec{border-color:var(--coral)}
+.sv.rec{border-color:var(--pri)}
 .bar{height:8px;border-radius:9px;background:var(--line);width:100%;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--gold)}
 .juzbar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
 .jz{flex:none;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 16px;min-height:46px;font-weight:800}
 .jz[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .find{width:100%;max-width:420px;font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:16px;padding:8px 16px;min-height:50px;margin:0 0 14px}
-.find:focus{outline:3px solid var(--coral);outline-offset:2px}
+.find:focus{outline:3px solid var(--pri);outline-offset:2px}
 .jt{font-size:20px;margin:18px 0 10px;font-weight:800}
 .toast{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 18px;z-index:20;text-align:center;font-weight:700}
 /* surah page */
 
-.shead{background:var(--sand);color:#3a2a10;padding:18px 0 22px}
+.shead{background:var(--head);border-bottom:1px solid var(--line);padding:18px 0 22px}
 .shead .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .shead .big{font-family:"Amiri Quran",serif;font-size:44px;line-height:1.4;direction:rtl}
 .shead h2{margin:0;font-size:30px;line-height:1.05}
 .shead p{margin:2px 0 0}
 .acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:20px 0}
 .act{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;text-align:start;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;align-items:center}
-.act.on{border-color:var(--coral)}
+.act.on{border-color:var(--pri)}
 .act svg{grid-row:span 2;width:48px;height:48px}
 .act b{font-size:18px;line-height:1.1}
 .act span{font-size:14px;color:var(--soft)}
@@ -97,7 +98,7 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .panel{background:var(--card);border-radius:26px;padding:18px;border:3px solid var(--line);margin-bottom:40px}
 .basm{text-align:center;color:var(--soft)}
 .ayah{border-radius:18px;padding:10px 14px;margin:8px 0;border:2px solid transparent}
-.ayah.cur{background:light-dark(#fff3d6,#3a2e73);border-color:var(--gold)}
+.ayah.cur{background:#fff3d6;border-color:var(--gold)}
 .ayah .ar{text-align:right;margin:0}
 .ayah .tr{color:var(--soft);font-size:15px}
 .ayah .idn{font-size:16px}
@@ -105,7 +106,7 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hid .ar{filter:blur(9px);cursor:pointer;user-select:none}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
 .btn{background:var(--sky2);border-radius:14px;padding:8px 16px;min-height:44px;font-weight:700}
-.btn.pri{background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral2)}
+.btn.pri{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--pri2)}
 .btn.tog[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .btn:disabled{opacity:.45;cursor:default}
 .q{font-size:20px;font-weight:800;margin:4px 0 8px}
@@ -114,18 +115,18 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prog i.d{background:var(--gold)}
 .opts{display:grid;gap:10px}
 .opt{background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:6px 14px;text-align:right;min-height:56px}
-.opt.ok{border-color:var(--ok);background:light-dark(#e3f8ea,#173d2a)}
+.opt.ok{border-color:var(--ok);background:#e3f8ea}
 .opt.no{border-color:var(--coral);animation:shake .35s}
 .wopts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl}
 .tile{background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:0 16px;min-height:56px}
 .tile .ar,.opt .ar{font-size:clamp(24px,5vw,32px);line-height:2}
 .tile.used{visibility:hidden}
 .tile.no{border-color:var(--coral);animation:shake .35s}
-.slots{display:flex;flex-wrap:wrap;gap:6px 10px;direction:rtl;justify-content:flex-start;min-height:80px;padding:8px 12px;border-radius:18px;background:light-dark(#fff3d6,#3a2e73);margin-bottom:14px;align-items:center}
+.slots{display:flex;flex-wrap:wrap;gap:6px 10px;direction:rtl;justify-content:flex-start;min-height:80px;padding:8px 12px;border-radius:18px;background:#fff3d6;margin-bottom:14px;align-items:center}
 .slots .ar{font-size:clamp(24px,5vw,32px)}
 .blank{display:inline-block;min-width:90px;border-bottom:4px dashed var(--coral);margin:0 6px;vertical-align:middle;height:1.4em}
 .olist{display:grid;gap:8px;margin-bottom:14px}
-.olist .ayah{background:light-dark(#e3f8ea,#173d2a);margin:0}
+.olist .ayah{background:#e3f8ea;margin:0}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .res{text-align:center;padding:10px 0 4px}
 .res .stars{font-size:56px;letter-spacing:6px}
@@ -144,7 +145,7 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mushaf{direction:rtl;text-align:justify;font-family:"Amiri Quran",serif;font-size:clamp(21px,4.6vw,27px);line-height:2.5;max-height:46vh;overflow-y:auto;padding:4px 2px;margin-bottom:10px}
 .mushaf .w{display:inline;transition:color .2s,background .2s}
 .mushaf .w.done{color:var(--ok)}
-.mushaf .w.cur{background:var(--gold);border-radius:7px;padding:1px 5px;box-shadow:0 0 0 3px light-dark(#fff3d6,#3a2e73)}
+.mushaf .w.cur{background:var(--gold);border-radius:7px;padding:1px 5px;box-shadow:0 0 0 3px #fff3d6}
 .mushaf .end{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--ok);color:#fff;font-size:.55em;margin:0 3px;vertical-align:middle;font-family:"Baloo 2",sans-serif}
 .combo-toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:var(--coral);color:#fff;font-weight:800;font-size:22px;padding:10px 20px;border-radius:16px;z-index:20;box-shadow:0 6px 0 var(--coral2);animation:ctoast .9s ease-out forwards}
 @keyframes ctoast{0%{transform:translateX(-50%) scale(.6);opacity:0}15%{transform:translateX(-50%) scale(1.1);opacity:1}80%{transform:translateX(-50%) scale(1);opacity:1}100%{transform:translateX(-50%) translateY(-16px) scale(1);opacity:0}}
@@ -155,7 +156,7 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:14px}
 <body>
 <header class="top"><div class="wrap">
   <button class="back" id="back" aria-label="Kembali" hidden>‹</button>
-  <h1 id="ttl">Petualangan Al-Qur'an</h1>
+  <h1 id="ttl">Permainan Hafidz Qur'an</h1>
   <button class="pill" id="voicebtn" title="Ganti suara qari"></button>
   <span class="pill" title="Total bintang"><span class="star">★</span><span id="tot">0</span></span>
 </div></header>
@@ -282,7 +283,35 @@ function saver(el,n,a,b,label,mb,del){
  draw();
 }
 
-const owl=(sz=54)=>`<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><ellipse cx="50" cy="60" rx="34" ry="36" fill="#8a5a3c"/><ellipse cx="50" cy="70" rx="22" ry="24" fill="#f3d9b1"/><path d="M18 30 L28 44 L36 30Z M82 30 L72 44 L64 30Z" fill="#8a5a3c"/><circle cx="36" cy="48" r="14" fill="#fff"/><circle cx="64" cy="48" r="14" fill="#fff"/><circle cx="38" cy="49" r="7" fill="#2b2250"/><circle cx="62" cy="49" r="7" fill="#2b2250"/><circle cx="40" cy="46" r="2.4" fill="#fff"/><circle cx="64" cy="46" r="2.4" fill="#fff"/><path d="M45 60 L55 60 L50 68Z" fill="#ff9b1a"/><path d="M28 74 q8 6 0 12 M72 74 q-8 6 0 12" stroke="#e8c493" stroke-width="3" fill="none"/></svg>`;
+/* Young hafidz characters. Faces are deliberately left blurred and featureless (Faizal's request): do not add eyes or mouths. */
+const arm=(d,c)=>`<path d="${d}" stroke="${c}" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+const hand=(x,y,s)=>`<circle cx="${x}" cy="${y}" r="9.5" fill="${s}"/>`;
+const blur=(rx,ry)=>`<ellipse cx="100" cy="76" rx="${rx}" ry="${ry}" fill="url(#hz)"/>`;
+const body=c=>`<path d="M44 206C44 142 58 114 100 112C142 114 156 142 156 206Z" fill="${c}"/><path d="M118 114C146 120 156 146 156 206H128C134 170 132 138 118 114Z" fill="#000" opacity=".08"/>`;
+const boy=(cap,cloth,skin)=>`${body(cloth)}<path d="M89 98H111V116Q100 126 89 116Z" fill="${skin}"/><path d="M89 104Q100 112 111 104V109Q100 117 89 109Z" fill="#000" opacity=".1"/>
+<path d="M86 113L100 128L114 113" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round" opacity=".85"/><path d="M100 128V160" stroke="#fff" stroke-width="3" opacity=".7"/>
+<circle cx="68" cy="78" r="7" fill="${skin}"/><circle cx="132" cy="78" r="7" fill="${skin}"/><ellipse cx="100" cy="74" rx="32" ry="33" fill="${skin}"/>
+<path d="M68 70Q67 58 71 52H129Q133 58 132 70Q128 60 100 60Q72 60 68 70Z" fill="#3a2a22"/>${blur(27,24)}
+<path d="M68 57Q68 27 78 25Q100 19 122 25Q132 27 132 57Q100 47 68 57Z" fill="${cap}"/><path d="M116 23Q132 26 132 57Q125 54 118 53Q121 36 116 23Z" fill="#000" opacity=".09"/><path d="M69 50Q100 40 131 50" stroke="#d9a520" stroke-width="2.5" fill="none"/>`;
+const girl=(veil,cloth,skin)=>`${body(cloth)}<path d="M100 28C62 28 60 62 61 86C62 112 46 126 50 146C78 166 122 166 150 146C154 126 138 112 139 86C140 62 138 28 100 28Z" fill="${veil}"/>
+<path d="M118 32C138 42 139 66 139 86C138 112 154 126 150 146C140 153 130 157 120 159C134 130 122 112 128 84C131 62 128 44 118 32Z" fill="#000" opacity=".08"/>
+<ellipse cx="100" cy="76" rx="27" ry="30" fill="${skin}"/><path d="M74 68Q78 47 100 46Q122 47 126 68Q116 55 100 55Q84 55 74 68Z" fill="#fff" opacity=".75"/>${blur(24,23)}<path d="M76 108Q100 128 128 108" stroke="#000" stroke-width="3" opacity=".1" fill="none"/>`;
+/* open mushaf seen from the front, spine at 100,y */
+const book=(y,c)=>`<path d="M52 ${y-6}Q78 ${y-14} 100 ${y}Q122 ${y-14} 148 ${y-6}V${y+30}Q122 ${y+22} 100 ${y+36}Q78 ${y+22} 52 ${y+30}Z" fill="${c}"/><path d="M57 ${y-9}Q80 ${y-16} 100 ${y-3}V${y+29}Q80 ${y+17} 57 ${y+24}Z" fill="#fffdf4"/><path d="M143 ${y-9}Q120 ${y-16} 100 ${y-3}V${y+29}Q120 ${y+17} 143 ${y+24}Z" fill="#f4eedb"/>
+<path d="M64 ${y-3}Q80 ${y-7} 93 ${y+2}M64 ${y+5}Q80 ${y+1} 93 ${y+10}M64 ${y+13}Q80 ${y+9} 93 ${y+18}M136 ${y-3}Q120 ${y-7} 107 ${y+2}M136 ${y+5}Q120 ${y+1} 107 ${y+10}M136 ${y+13}Q120 ${y+9} 107 ${y+18}" stroke="#8fa79c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+const rehal=`<path d="M58 172L132 206H112L46 178Z" fill="#a9713d"/><path d="M142 172L68 206H88L154 178Z" fill="#c48a50"/>`;
+const starp=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-10L3-3.4 10-2.6 4.8 2.2 6.2 9.4 0 5.8-6.2 9.4-4.8 2.2-10-2.6-3-3.4Z" fill="#f7b916"/>`;
+const tile=(x,y,g,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-19" y="-19" width="38" height="38" rx="9" fill="#d9a520"/><rect x="-19" y="-21" width="38" height="37" rx="9" fill="#fff"/><text y="6" text-anchor="middle" font-family="Amiri Quran,Amiri,serif" font-size="24" fill="#075641">${g}</text></g>`;
+/* card scene: tinted wall, arched window, floor */
+const scene=(bg,arch,inner,view='0 0 200 200')=>`<svg viewBox="${view}" aria-hidden="true"><defs><radialGradient id="hz"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".55" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" fill="${bg}"/><path d="M26 200V92C26 46 74 34 100 8C126 34 174 46 174 92V200Z" fill="${arch}"/><path d="M36 200V95C36 56 78 44 100 22C122 44 164 56 164 95V200Z" fill="#fff" opacity=".55"/>${inner}</svg>`;
+const KID={
+ learn:()=>{const s='#e3ad82',c='#2f8f83';return scene('#d8f0e6','#a9dcc8',boy('#fff',c,s)+`<path d="M66 74C62 10 138 10 134 74" stroke="#24403c" stroke-width="6" fill="none"/><rect x="57" y="64" width="15" height="27" rx="7" fill="#24403c"/><rect x="128" y="64" width="15" height="27" rx="7" fill="#24403c"/>`+rehal+book(150,'#0b7a5c')+arm('M54 146Q44 162 52 174',c)+arm('M146 146Q156 162 148 174',c)+hand(58,178,s)+hand(142,178,s))},
+ mean:()=>{const s='#f0c49c',c='#c9577f';return scene('#fde6ec','#f7bfcf',girl('#e98aa6',c,s)+book(142,'#8c2f55')+arm('M50 156Q40 176 52 178',c)+arm('M150 156Q160 176 148 178',c)+hand(58,172,s)+hand(142,172,s))},
+ words:()=>{const s='#c98d62',c='#e08a2c';return scene('#fff0cf','#ffd98a',arm('M56 144Q36 132 34 104',c)+arm('M144 144Q164 132 166 104',c)+boy('#22303a',c,s)+hand(34,94,s)+hand(166,94,s)+tile(34,70,'ق',-8)+tile(166,70,'ر',8))},
+ next:()=>{const s='#e3ad82',c='#3f74b5';return scene('#dfeefb','#b0d3f2',arm('M144 146Q166 132 164 98',c)+girl('#6fa6dc',c,s)+hand(164,88,s)+starp(164,62,2.3)+starp(34,52,.9)+starp(48,30,.6)+`<g transform="rotate(-8 92 168)"><rect x="66" y="140" width="50" height="60" rx="5" fill="#0b7a5c"/><rect x="72" y="146" width="38" height="50" rx="3" fill="none" stroke="#f0c04a" stroke-width="2.5"/><path d="M91 158L101 171 91 184 81 171Z" fill="#f0c04a"/></g>`+arm('M52 158Q48 182 78 178',c)+hand(88,177,s))}};
+const face=()=>KID.learn().replace('viewBox="0 0 200 200"','viewBox="42 6 116 116" style="border-radius:50%"');
+const CARDS=[['learn','Dengarkan','Simak qari, lalu tirukan'],['mean','Pahami','Baca arti dan tafsirnya'],['words','Susun kata','Rangkai ayat tanpa salah'],['next','Sambung ayat','Tebak ayat berikutnya']];
+
 const icon={
  learn:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><path d="M14 16h9c2 0 3 1 3 3v15c0-2-1-3-3-3h-9zM34 16h-6c-1 0-2 1-2 3v15c0-2 1-3 3-3h5z" fill="#fff"/></svg>`,
  next:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><rect x="11" y="15" width="16" height="8" rx="3" fill="#fff"/><rect x="21" y="27" width="16" height="8" rx="3" fill="#fff" opacity=".7"/><path d="M19 23v6h2" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
@@ -291,13 +320,6 @@ const icon={
  mean:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><path d="M12 13h24a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H25l-7 6v-6h-6a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3z" fill="#fff"/><path d="M15 19h18M15 25h12" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/></svg>`,
  guess:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><path d="M17.5 19a6.5 6.5 0 1 1 9.6 5.7c-2 1.1-3.1 2.2-3.1 4.6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="36" r="2.7" fill="#fff"/></svg>`,
  order:c=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="${c}"/><rect x="13" y="12" width="22" height="6" rx="3" fill="#fff"/><rect x="13" y="21" width="22" height="6" rx="3" fill="#fff" opacity=".8"/><rect x="13" y="30" width="22" height="6" rx="3" fill="#fff" opacity=".6"/></svg>`};
-
-const hero=`<svg viewBox="0 0 420 260" role="img" aria-label="Burung hantu kecil membaca Al-Qur'an di atas bukit pasir">
-<circle cx="340" cy="60" r="34" fill="#ffc21a"/><g fill="#fff" opacity=".9"><ellipse cx="90" cy="50" rx="40" ry="14"/><ellipse cx="120" cy="40" rx="26" ry="14"/><ellipse cx="250" cy="80" rx="30" ry="10"/></g>
-<path d="M0 200 Q90 140 190 190 T420 170 V260 H0Z" fill="var(--dune)"/><path d="M0 225 Q120 180 240 220 T420 215 V260 H0Z" fill="var(--sand)"/>
-<g transform="translate(40 150)"><rect x="0" y="40" width="8" height="40" fill="#7a4e2c"/><path d="M4 42 C-20 30 -26 20 -30 10 M4 42 C20 20 34 18 44 22 M4 42 C-6 18 -2 6 4 -2 M4 42 C24 34 34 40 40 50 M4 42 C-14 40 -24 48 -28 56" stroke="#2e8b57" stroke-width="7" fill="none" stroke-linecap="round"/></g>
-<g transform="translate(205 98)">${owl(120).replace('<svg viewBox="0 0 100 100" width="120" height="120" aria-hidden="true">','<g>').replace('</svg>','</g>')}<path d="M10 86 L50 96 L90 86 L90 110 L50 118 L10 110Z" fill="#ff5d3a"/><path d="M50 96 V118" stroke="#fff" stroke-width="2"/><path d="M18 92 L44 98 M56 98 L82 92 M18 100 L44 106 M56 106 L82 100" stroke="#fff" stroke-width="2" opacity=".8"/></g>
-<g fill="#ffc21a"><path d="M150 30l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/><path d="M60 110l3 6 7 1-5 4 2 7-7-4-6 4 2-7-5-4 7-1z"/></g></svg>`;
 
 let V={view:'home'};
 function go(v){stopAu();V=v;render();window.scrollTo(0,0)}
@@ -324,7 +346,7 @@ const openUnit=(n,p)=>{P.last=keyOf(n,p);save();go({view:'surah',n,p})};
 function lastUnit(){const[n,p]=String(P.last??'').split(':').map(Number);return BY[n]&&BY[n].p[p||0]!==undefined?{n,p:p||0}:null}
 let FIND='';
 function home(){
- $('#ttl').innerHTML=`Petualangan <span style="white-space:nowrap">Al-Qur'an</span>`;
+ $('#ttl').textContent="Permainan Hafidz Qur'an";
  let cur=lastUnit();const started=!!cur;
  if(!cur){const f=inJuz(30).find(x=>sStars(x.n)<MAXS);cur=f?{n:f.n,p:0}:{n:67,p:0}}
  const card=({n,ps})=>{const s=BY[n],max=ps.length*MAXS,st=pStars(n,ps),whole=ps.length===s.p.length;
@@ -334,10 +356,11 @@ function home(){
   <span class="mt">${range} · ${esc(s.id)}</span>
   <span class="bar"><i style="width:${Math.round(st/max*100)}%"></i></span><span class="mt"><span class="star">★</span> ${st}/${max}</span></button>`};
  app.innerHTML=`<section class="hero"><div class="wrap">
-  <div><h2>Yuk, hafalan sambil bermain!</h2>
+  <p class="nm" lang="ar">لعبة حافظ القرآن</p>
+  <h2>Yuk, hafalan sambil bermain!</h2>
   <p>Seluruh Al-Qur'an, 30 juz. Mulai dari surat terpendek, sedikit demi sedikit setiap hari.</p>
-  <button class="cta" id="cta">${started?'Lanjutkan':'Mulai'}: ${esc(partName(cur.n,cur.p))} ›</button></div>
-  ${hero}</div><div class="ground"></div></section>
+  <button class="cta" id="cta">${started?'Lanjutkan':'Mulai'}: ${esc(partName(cur.n,cur.p))} ›</button>
+  <div class="kids">${CARDS.map(([k,h,d])=>`<button class="kid" data-k="${k}">${KID[k]()}<b>${h}</b><span>${d}</span></button>`).join('')}</div></div></section>
   <section class="sec"><div class="wrap"><h3>Peta surat</h3>
   <p class="sub">Pilih juz, atau cari nama suratnya.</p>
   <input class="find" id="find" type="search" placeholder="Cari surat, misalnya Yasin atau 36" aria-label="Cari surat" value="${esc(FIND)}">
@@ -351,6 +374,10 @@ function home(){
   app.querySelectorAll('.sv').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,p=+b.dataset.p;multi(n)?go({view:'parts',n,at:p||undefined}):openUnit(n,0)})};
  list();
  $('#cta').onclick=()=>openUnit(cur.n,cur.p);
+ /* each character card opens the current surah straight in its own activity */
+ app.querySelectorAll('.kid').forEach(b=>b.onclick=()=>{const k=b.dataset.k,{n,p}=cur;
+  if(READ(k)){P.last=keyOf(n,p);save();go({view:'surah',n,p,mode:k});return}
+  load(n).then(()=>{if(V.view!=='home')return;P.last=keyOf(n,p);save();V={view:'surah',n,p,mode:k};startGame(unit(n,p),k);window.scrollTo(0,0)},()=>openUnit(n,p))});
  $('#find').oninput=e=>{FIND=e.target.value;list()};
  app.querySelectorAll('.jz').forEach(b=>b.onclick=()=>{P.juz=+b.dataset.j;save();FIND='';$('#find').value='';list()});
  const on=app.querySelector(`.jz[data-j="${P.juz}"]`),jb=$('#jb');if(on)jb.scrollLeft=on.offsetLeft-jb.offsetLeft-jb.clientWidth/2+on.offsetWidth/2;
@@ -564,7 +591,7 @@ function mushafGame(s){
 function mushafGameOver(s){
  app.innerHTML=`<div class="wrap" style="padding-top:20px"><div class="panel res">
   <p class="q">Nyawa habis</p>
-  <div class="owlmsg">${owl()}<span>Tidak apa-apa, ayo coba lagi dari awal ya!</span></div>
+  <div class="owlmsg">${face()}<span>Tidak apa-apa, ayo coba lagi dari awal ya!</span></div>
   <div class="ctrl" style="justify-content:center">
    <button class="btn pri" id="rt">Coba lagi</button>
    <button class="btn" id="ot">Pilih aktivitas</button></div></div></div>`;
@@ -582,7 +609,7 @@ function result(s){
  app.innerHTML=`<div class="wrap" style="padding-top:20px"><div class="panel res">
   <p class="q">${m.t} · ${esc(partName(s.n,s.part))}</p>
   <div class="stars">${Array.from({length:V.max},(_,i)=>`<span class="${i<V.got?'star':'off'}" style="animation-delay:${i*.2}s">★</span>`).join('')}</div>
-  <div class="owlmsg">${owl()}<span>${msg}</span></div>
+  <div class="owlmsg">${face()}<span>${msg}</span></div>
   <div class="ctrl" style="justify-content:center">
    ${V.max===3?'<button class="btn pri" id="ag">Main lagi</button>':''}
    <button class="btn ${V.max===1?'pri':''}" id="ot">Pilih aktivitas</button>${s.part+1<s.p.length?'<button class="btn" id="np">Bagian berikutnya ›</button>':''}<button class="btn" id="hm">Peta surat</button></div></div></div>`;
