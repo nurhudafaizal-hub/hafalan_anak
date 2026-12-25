@@ -1,4 +1,4 @@
-const CACHE = 'quran-v19';        // app shell + text; bump on every release
+const CACHE = 'quran-v20';        // app shell + text; bump on every release
 const AUDIO = 'audio-lokal-v1';  // bundled recitation (Al-Fatihah + Juz 'Amma); survives releases
 const VAULT = 'murattal-v1';     // recitation the user saved from the surah page; never deleted here
 const TAFSIR = 'tafsir-v1';      // about 2 MB of text; bump only when the tafsir itself changes
@@ -60,6 +60,7 @@ async function ranged(req, resp) {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' && req.method !== 'HEAD') return;
+  if (new URL(req.url).pathname.includes('/cerita/')) return;   // narration: always from the network, never stored
   e.respondWith((async () => {
     const hit = await caches.match(req, { ignoreVary: true, ignoreMethod: true });
     if (hit) return ranged(req, hit);
