@@ -1,14 +1,12 @@
-const CACHE = 'quran-v15';        // app shell + text; bump on every release
+const CACHE = 'quran-v16';        // app shell + text; bump on every release
 const AUDIO = 'audio-lokal-v1';  // bundled recitation (Al-Fatihah + Juz 'Amma); survives releases
 const VAULT = 'murattal-v1';     // recitation the user saved from the surah page; never deleted here
 const TAFSIR = 'tafsir-v1';      // about 2 MB of text; bump only when the tafsir itself changes
-const STORY = 'cerita-v1';       // narration of meaning and tafsir; bump when the voice or cerita/ changes
-const KEEP = [CACHE, AUDIO, VAULT, TAFSIR, STORY];
+const KEEP = [CACHE, AUDIO, VAULT, TAFSIR];
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i).padStart(3, '0'));
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './fonts/amiri-quran.woff2',
   ...range(1, 114).map((s) => `./data/${s}.json`)];
 const SOUND = ['001', ...range(78, 114)].flatMap((s) => [`./audio/${s}.mp3`, `./audio/husary/${s}.mp3`]);
-const TALES = ['001', ...range(78, 114)].flatMap((s) => [`./cerita/a-${s}.mp3`, `./cerita/t-${s}.mp3`]);
 const NOTES = range(1, 114).map((s) => `./tafsir/${s}.json`);
 
 async function each(urls, fn) {
@@ -37,7 +35,7 @@ self.addEventListener('message', (e) => {
   if (e.data !== 'sound') return;
   const fill = (name, urls) => caches.open(name)
     .then((c) => each(urls, async (u) => { if (!await c.match(u)) await c.add(u).catch(() => {}); }));
-  filling = filling || fill(TAFSIR, NOTES).then(() => fill(AUDIO, SOUND)).then(() => fill(STORY, TALES))
+  filling = filling || fill(TAFSIR, NOTES).then(() => fill(AUDIO, SOUND))
     .finally(() => { filling = null; });
   e.waitUntil(filling);
 });
@@ -71,7 +69,7 @@ self.addEventListener('fetch', (e) => {
       const font = /(^|\.)(googleapis|gstatic)\.com$/.test(url.hostname);
       if (req.method === 'GET' && (own || font) && (resp.status === 200 || resp.type === 'opaque')) {
         const copy = resp.clone();
-        e.waitUntil(caches.open(url.pathname.includes('/audio/') ? AUDIO : url.pathname.includes('/tafsir/') ? TAFSIR : url.pathname.includes('/cerita/') ? STORY : CACHE).then((c) => c.put(req, copy)).catch(() => {}));
+        e.waitUntil(caches.open(url.pathname.includes('/audio/') ? AUDIO : url.pathname.includes('/tafsir/') ? TAFSIR : CACHE).then((c) => c.put(req, copy)).catch(() => {}));
       }
       return resp;
     } catch (err) {

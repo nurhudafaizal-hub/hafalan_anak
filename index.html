@@ -165,7 +165,7 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:14px}
   <span class="pill" title="Total bintang"><span class="star">★</span><span id="tot">0</span></span>
 </div></header>
 <main id="app"><p class="wrap" style="padding:30px 16px">Memuat…</p></main>
-<footer><div class="wrap">Teks Arab: mushaf Hafs KFGQPC melalui Quranpedia.net. Terjemahan Indonesia: Kementerian Agama RI melalui QuranEnc.com . Pembaca arti dan tafsir: suara buatan komputer (Supertonic 3 atau suara perangkat). Tafsir: terjemahan Indonesia Al-Mukhtashar V1.0.0, QuranEnc.com. Murattal: EveryAyah.com. Progres tersimpan di perangkat ini.</div></footer>
+<footer><div class="wrap">Teks Arab: mushaf Hafs KFGQPC melalui Quranpedia.net. Terjemahan Indonesia: Kementerian Agama RI melalui QuranEnc.com . Pembaca arti dan tafsir: suara bawaan perangkat. Tafsir: terjemahan Indonesia Al-Mukhtashar V1.0.0, QuranEnc.com. Murattal: EveryAyah.com. Progres tersimpan di perangkat ini.</div></footer>
 <div class="conf" id="conf"></div>
 <audio id="au" preload="none"></audio>
 <script>
@@ -275,13 +275,8 @@ function playRaw(s,a,times,done){if(!canPlay(s))return;
 }
 const play=(s,a,times,done)=>{stopAu();playRaw(s,a,times,done)};
 
-/* The storyteller. Al-Fatihah and Juz 'Amma have narration made beforehand with Supertonic 3 (cerita/a-NNN.mp3 meaning, t-NNN.mp3 tafsir,
-   cut per ayah like the recitation). Its licence asks us to say that the voice is computer made. Other surahs use the device's Indonesian voice. */
-const NAR={"a":{"1":[0,15072,28224,38016,44928,71808,81312,122496],"78":[0,12288,23808,34272,46272,61344,76992,84960,98208,111264,123936,139584,157824,174720,195936,215904,223872,243168,266400,284448,302304,331680,349440,362304,387360,396576,406080,425376,439872,465888,495360,511200,520224,530112,542112,566784,585408,626496,689088,724128,795072],"79":[0,12960,28224,42624,54720,65760,92448,106752,120960,126432,157920,183552,206880,224256,241728,254976,274080,295584,324096,345888,362976,375840,392160,416640,431520,453120,480192,503424,520224,545952,555552,576192,588192,606624,623520,645408,666240,677952,689184,701376,736032,748320,777600,790080,809760,836640,889056],"80":[0,12480,33216,57120,78240,101568,115968,137952,163776,172224,181920,207072,226752,242112,251328,260160,266976,280896,290976,308640,317568,330240,348192,381504,397056,413088,426816,438624,446784,454656,462048,471456,489216,510816,523872,531168,541056,564576,579072,586176,606240,622272,634656],"81":[0,7680,18816,29568,48768,63456,72768,85536,105888,113664,135552,144000,153888,162240,179424,189024,195936,204864,216480,245376,270432,285888,298944,319872,342336,358752,367296,386976,408864,442080],"82":[0,6624,19968,30432,41856,66624,99840,127872,145152,165120,189216,204864,216096,244128,266784,280512,294432,306240,321984,364032],"83":[0,19872,45984,69408,91104,98112,119136,151488,160416,170592,188640,204288,236640,268896,293856,324576,341088,364032,396864,406944,417504,438336,465888,481344,504576,531840,557376,565632,584256,614976,649536,671328,707808,736416,761472,776928,804960],"84":[0,6816,23040,30720,48960,64992,96768,117504,133824,158112,177312,189504,207264,234720,256800,273696,290208,301824,311808,331392,341664,364800,377856,399552,416352,451392],"85":[0,11232,19392,30432,53856,64416,73536,96000,137280,162240,238464,287520,298272,321312,333408,344448,356256,375552,382080,394560,416352,431232,446592],"86":[0,11904,27648,36576,46560,65856,78624,96576,120192,131040,155040,163872,175104,200256,211488,230304,244416,276960],"87":[0,11328,26880,42624,50880,70848,96288,122304,149856,171936,188064,200928,216864,234720,252192,264480,281664,298272,314976,324960],"88":[0,14880,27264,37824,51360,67008,86688,100992,116064,127968,136224,153312,163104,175008,187008,198816,209952,228672,237312,247872,255744,283584,297408,311424,326208,337824,359712],"89":[0,4896,11808,19680,27648,56640,81504,105792,128160,147264,167136,178272,194400,211680,223296,266304,298368,316800,333792,361536,378048,401664,416544,458976,488352,514080,532128,538464,559008,573216,582240],"90":[0,10848,25824,36192,57024,82848,99360,118176,134304,141888,163968,179616,195840,205920,220512,232800,243168,281856,305472,331680,345312],"91":[0,12576,21792,31680,45120,58848,67488,79488,99456,113856,125472,149088,165120,197568,239424,249696],"92":[0,12576,20928,32064,43680,63648,78240,99648,125760,136128,158016,177696,189792,204384,223488,237984,252480,270240,290784,315936,342816,361440],"93":[0,13728,23520,43488,65184,95424,116160,139776,165216,185088,205632,227232],"94":[0,12960,24768,31776,43488,58944,72000,103200,115392],"95":[0,8256,13728,24000,47040,66144,104544,138720,148032],"96":[0,14688,30048,41088,50880,66624,88896,99648,114048,127584,140064,166944,177888,199680,222624,259968,274464,291360,316224,349056],"97":[0,18720,30720,47904,79584,92928],"98":[0,48096,77184,94176,126528,194304,253920,283200,368160],"99":[0,16320,35232,51072,62784,85536,132000,160896,189600],"100":[0,14880,33792,49920,56832,69120,90912,110304,128832,150816,164352,186624],"101":[0,4224,10656,21600,37152,52416,67776,83808,99360,112992,124320,132288],"102":[0,10848,20256,42912,59520,77856,93888,115680,145152],"103":[0,4224,16704,59520],"104":[0,12000,24768,42624,64800,76032,86208,93888,108864,124704],"105":[0,29376,46368,65280,83136,103584],"106":[0,10944,30816,48384,81792],"107":[0,11616,24672,37536,47040,60576,66144,74112],"108":[0,17376,51648,74880],"109":[0,14112,26976,39264,56064,74400,85248],"110":[0,15360,35232,69216],"111":[0,18912,38304,55488,73824,87456],"112":[0,14112,24576,38688,51456],"113":[0,20640,31776,47136,73056,89856],"114":[0,16224,21504,27456,40992,55104,63840]},"t":{"1":[0,210912,293664,320544,389472,481824,534432,739104],"78":[0,45504,104160,159456,210816,225696,257472,291264,328608,357792,401952,428256,458592,484608,520512,548160,588576,627840,668544,698592,730752,757632,779040,805152,858816,890496,918912,993312,1022208,1069728,1125408,1195488,1211712,1224480,1235328,1273152,1310112,1387008,1475616,1575744,1702176],"79":[0,33504,68832,103008,130272,218592,251328,268896,291168,305184,326784,359136,391872,433440,463488,499680,523200,560160,594720,666432,712704,760512,815808,854688,881952,938784,1005888,1056000,1092864,1135968,1165728,1217280,1235232,1301280,1340352,1371552,1402944,1422816,1449888,1469664,1531200,1591200,1624800,1684800,1706304,1765440,1818528],"80":[0,25824,112320,143424,176928,215808,227136,262464,283488,294144,319392,356448,394656,418560,447648,464544,488352,511488,540480,569280,598368,646656,682656,747168,779040,801120,822048,851328,876864,890688,909312,938880,961344,986592,1000992,1010592,1022112,1062528,1081536,1110528,1130208,1142016,1185888],"81":[0,20544,38016,52992,85344,110496,124608,175104,194496,212640,248160,271392,280800,300096,342624,368640,404256,426144,446112,532032,560256,589824,659808,692928,765216,788736,829344,852864,877440,924672],"82":[0,21888,34272,59040,83904,124608,178752,215424,282336,345792,373728,398112,423264,462912,494880,522816,551808,566880,580320,642240],"83":[0,15840,50976,115488,148224,192480,216768,303552,317856,342048,364512,403104,438816,493152,572928,598848,627072,703680,771456,783552,808224,830496,865440,915264,946080,968352,1053600,1074048,1144128,1182048,1215744,1260864,1319040,1360032,1416480,1451808,1494048],"84":[0,23424,54432,76992,113664,144288,200064,223584,264096,279264,313248,332064,355200,390528,416256,504672,530208,550944,572640,648672,674400,701664,728928,771744,798912,838464],"85":[0,30624,62304,109344,137280,173472,193728,241920,314880,366528,482496,571488,608640,637344,685344,695040,751872,791136,814464,894048,943200,992640,1026336],"86":[0,24864,41856,57600,105504,151968,168384,190176,245184,310368,354816,380544,418944,474624,499488,545184,575136,630912],"87":[0,38496,61344,114720,140352,173952,267936,338400,373440,423648,462048,507264,547584,608832,649536,694272,745728,811200,865920,893376],"88":[0,38976,83328,111648,137856,153984,211104,240864,286656,328416,349632,381504,424992,440256,457440,484128,502368,544992,594624,643392,678624,775104,802752,834816,878592,901248,938400],"89":[0,15360,35232,56544,104736,136224,188928,218688,245088,305280,351840,391584,426432,456672,515232,624576,683328,790464,832512,874464,912192,947904,991488,1106304,1150752,1187232,1214496,1261440,1318560,1334592,1356768],"90":[0,19296,71328,96864,136992,196608,232320,300960,319968,333024,357792,393696,422496,441984,464064,493344,509760,592800,614496,650880,678336],"91":[0,36096,63072,97824,126336,148896,176832,205728,244992,302976,337440,376704,417696,467040,611904,638592],"92":[0,34368,53472,74976,134208,181920,202560,228192,292128,327840,359616,395616,424032,478752,521664,548736,587136,620064,652992,697344,733056,760896],"93":[0,10944,46560,92064,138144,190944,256896,292800,314880,356544,377760,404256],"94":[0,25920,69504,90144,126720,159360,240672,278496,298368],"95":[0,40128,74112,130944,159840,220128,287040,337056,446784],"96":[0,40128,68640,125856,146016,167232,200640,230016,271968,296544,327744,363168,422208,469920,518208,583296,603648,669312,755712,852192],"97":[0,57312,79296,137856,232320,267456],"98":[0,69408,134688,186048,288096,415200,513984,548448,691296],"99":[0,25632,52416,78336,112032,136128,197760,233184,267456],"100":[0,34368,85152,114144,135168,158784,189024,231744,256224,345600,379680,440160],"101":[0,24192,48480,90816,127488,161760,183552,207552,230784,251328,264096,273120],"102":[0,40608,53856,113568,128160,203904,228768,256416,307392],"103":[0,16416,39648,128928],"104":[0,25824,63072,101280,175104,206496,217632,235392,261600,287520],"105":[0,53376,110976,140352,164160,192960],"106":[0,16704,60192,121056,197952],"107":[0,27936,50688,80064,133152,184320,225600,263520],"108":[0,34368,119424,181824],"109":[0,20736,50592,70272,90240,110016,150816],"110":[0,42816,69120,184704],"111":[0,69984,122112,153888,199872,227232],"112":[0,41088,71328,119232,136704],"113":[0,29280,41568,76512,104448,141120],"114":[0,28320,67296,95040,153888,170208,188352]}},NB={};
-const narrated=(k,n)=>NAR[k]&&NAR[k][n];
-const narFile=(k,n)=>{const u=`cerita/${k}-${pad(n)}.mp3`;return NB[u]=NB[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete NB[u];throw e})};
+/* The storyteller: meaning and tafsir are read by the device's own Indonesian voice, deep and unhurried. No audio files, on purpose (Faizal wants the app light). */
 const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
-const canTell=n=>TTS||!!narrated('a',n);
 const idVoices=()=>TTS?speechSynthesis.getVoices().filter(v=>/^(id|in)([-_]|$)/i.test(v.lang)):[];
 /* natural and male voices first */
 const rank=v=>(/natural|neural|enhanced|premium|wavenet/i.test(v.name)?4:0)+(/\b(ardi|andika|male|pria|laki)\b/i.test(v.name)?3:0)+(v.localService?1:0);
@@ -294,10 +289,7 @@ const pieces=x=>{const out=[];let cur='';
   if(/[.!?;:]$/.test(w)&&cur.length>40||/,$/.test(w)&&cur.length>90||cur.length>170){out.push(cur);cur=''}}
  if(cur)out.push(cur);return out};
 let UTT=null;                                      // a live reference, or Chrome may drop the end event
-/* at={k:'a'|'t',n,a}: which narration belongs to this text */
-function speakRaw(text,done,at){
- const c=at&&narrated(at.k,at.n);
- if(c)return sound(narFile(at.k,at.n).then(b=>slice(b,c,at.a)),1,done,()=>speakRaw(text,done));      // no file here: the device reads it
+function speakRaw(text,done){
  halt();const my=TOK;
  const fail=m=>{if(my!==TOK)return;stopAu();toast(m)};
  if(!TTS)return fail('Suara arti belum bisa diputar di perangkat ini.');
@@ -313,7 +305,7 @@ function speakRaw(text,done,at){
   speechSynthesis.speak(u)};
  nx();
 }
-const speak=(text,done,at)=>{stopAu();speakRaw(text,done,at)};
+const speak=(text,done)=>{stopAu();speakRaw(text,done)};
 /* story mode: each ayah, its meaning and, on the tafsir page, its tafsir, to the end of the unit.
    show(i) puts ayah i on screen and returns false once the page is gone; tafsir(i) gives a promise of the text, or '' */
 const TAIL=600;    // wait after the recitation: phones report the end before the last sound has left the speaker, and the voice would cut it off
@@ -321,21 +313,21 @@ const storyText=()=>STORY?'■ Berhenti':'📖 Cerita: ayat + arti';
 const TALES=[['arti','Ayat + arti'],['tafsir','Ayat + tafsir'],['full','Lengkap: ayat, arti, tafsir']];   // the menu on the tafsir page; there #st is only the stop button
 const storyCls=()=>'btn '+(STORY?'run':'pri');     // the stop button floats, so it stays in reach
 const storyLabel=()=>{const b=document.querySelector('#st');if(b){b.textContent=storyText();b.className=storyCls();b.hidden=!STORY&&V.mode==='mean'}if(!STORY)mark()};
-const storyBtn=s=>canTell(s.n)&&canPlay(s.n)?`<button class="${storyCls()}" id="st" ${!STORY&&V.mode==='mean'?'hidden':''}>${storyText()}</button>`:'';
+const storyBtn=s=>TTS&&canPlay(s.n)?`<button class="${storyCls()}" id="st" ${!STORY&&V.mode==='mean'?'hidden':''}>${storyText()}</button>`:'';
 const mark=k=>{document.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));const e=k&&document.querySelector('.mbox.'+k);if(e){e.classList.add('now');e.scrollIntoView({block:'nearest',behavior:'smooth'})}};
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 function story(s,from,show,tafsir,arti=true){
  if(STORY)return stopAu();
  stopAu();
- if(idVoice().none&&!narrated('a',s.n))return speakRaw('');            // explains what is missing
+ if(idVoice().none)return speakRaw('');            // explains what is missing
  const me=STORY={};let i=from>=s.v.length-1?0:from;
  try{WAKE=navigator.wakeLock?navigator.wakeLock.request('screen').catch(()=>null):null}catch(e){}
  const later=(f,ms)=>setTimeout(()=>{if(STORY===me)f()},ms);
  const next=()=>{i++;later(nx,700)};
  const tell=()=>{if(!tafsir)return next();
-  tafsir(i).then(x=>{if(STORY!==me)return;if(!x)return next();mark('tafsir');speakRaw(x,next,{k:'t',n:s.n,a:s.o+i+1})},()=>{if(STORY===me){toast('Tafsir belum bisa dibuka. Cek internet.');next()}})};
+  tafsir(i).then(x=>{if(STORY!==me)return;if(!x)return next();mark('tafsir');speakRaw(x,next)},()=>{if(STORY===me){toast('Tafsir belum bisa dibuka. Cek internet.');next()}})};
  const nx=()=>{if(i>=s.v.length)return stopAu();if(show(i)===false)return stopAu();
-  playRaw(s.n,s.o+i+1,1,()=>later(()=>{if(!arti)return tell();mark('arti');speakRaw(s.v[i][2],()=>later(tell,400),{k:'a',n:s.n,a:s.o+i+1})},TAIL));
+  playRaw(s.n,s.o+i+1,1,()=>later(()=>{if(!arti)return tell();mark('arti');speakRaw(s.v[i][2],()=>later(tell,400))},TAIL));
   if(i+1<s.v.length)ahead(s.n,s.o+i+2)};
  nx();storyLabel();
  // iPhone only: allow speech from this tap on. Elsewhere this could interrupt the recitation.
@@ -508,8 +500,8 @@ function learn(s,pn){
  const showB=s.n!==1&&s.n!==9&&s.o===0,A=canPlay(s.n);
  pn.innerHTML=`<div class="ctrl">
   ${A?`<button class="btn pri" id="pl">▶ Dengar ayat ${s.o+L.i+1}</button>
-  ${canTell(s.n)?'<button class="btn" id="sa">🗣 Dengar arti</button>':''}
-  <button class="btn" id="tm">Ulangi ${L.times}×</button><button class="btn" id="all">▶ ${multi(s.n)?'Seluruh bagian':'Seluruh surat'}</button>${storyBtn(s)}`:canTell(s.n)?`<button class="btn" id="sa">🗣 Dengar arti ${s.o+L.i+1}</button>`:''}
+  ${TTS?'<button class="btn" id="sa">🗣 Dengar arti</button>':''}
+  <button class="btn" id="tm">Ulangi ${L.times}×</button><button class="btn" id="all">▶ ${multi(s.n)?'Seluruh bagian':'Seluruh surat'}</button>${storyBtn(s)}`:TTS?`<button class="btn" id="sa">🗣 Dengar arti ${s.o+L.i+1}</button>`:''}
   <button class="btn tog" id="hd" aria-pressed="${L.hide}">Tutup teks</button>
   <button class="btn tog" id="ar" aria-pressed="${L.arti}">Arti</button>
   <button class="btn tog" id="lt" aria-pressed="${L.lat}">Latin</button></div>
@@ -529,7 +521,7 @@ function learn(s,pn){
  const on=(id,f)=>{const b=pn.querySelector('#'+id);if(b)b.onclick=f};
  saver(pn.querySelector('#svp'),s.n,s.o+1,s.o+s.v.length,'Simpan suara bagian ini');
  on('pl',()=>play(s.n,s.o+L.i+1,L.times));
- on('sa',()=>speak(s.v[L.i][2],null,{k:'a',n:s.n,a:s.o+L.i+1}));on('st',()=>story(s,L.i,show));
+ on('sa',()=>speak(s.v[L.i][2]));on('st',()=>story(s,L.i,show));
  on('tm',()=>{L.times=L.times===1?3:L.times===3?5:1;learn(s,pn)});
  on('all',()=>{let i=0;const nx=()=>{if(i>=s.v.length)return;if(!pn.isConnected)return;L.i=i;learn(s,pn);const c=pn.querySelector('.ayah.cur');c&&c.scrollIntoView({block:'center',behavior:'smooth'});play(s.n,s.o+(++i),1,nx);if(i<s.v.length)ahead(s.n,s.o+i+1)};L.i=0;nx()});
  on('hd',()=>{L.hide=!L.hide;learn(s,pn)});on('ar',()=>{L.arti=!L.arti;learn(s,pn)});on('lt',()=>{L.lat=!L.lat;learn(s,pn)});
@@ -547,10 +539,9 @@ function mean(s,pn){
   if(hi>lo)head=`Tafsir ayat ${lo+1}–${hi+1}`;
   const long=x.length>320&&!M.open;
   body=`<p class="tfx ${long?'cut':''}">${esc(x)}</p>${long?'<button class="btn" id="more">Baca selengkapnya</button>':''}`}
- pn.innerHTML=`<div class="ctrl">${canPlay(s.n)?`<button class="btn pri" id="mp">▶ Dengar ayat ${a+1}</button>`:''}${canTell(s.n)?'<button class="btn" id="sa">🗣 Dengar arti</button><button class="btn" id="sf">🗣 Dengar tafsir</button>':''}</div>
-  ${canTell(s.n)&&canPlay(s.n)?`<div class="mbox tales"><h4>📖 Cerita</h4><p class="note">Diputar berurutan sampai ayat terakhir. Pilih yang ingin didengar:</p>
+ pn.innerHTML=`<div class="ctrl">${canPlay(s.n)?`<button class="btn pri" id="mp">▶ Dengar ayat ${a+1}</button>`:''}${TTS?'<button class="btn" id="sa">🗣 Dengar arti</button><button class="btn" id="sf">🗣 Dengar tafsir</button>':''}</div>
+  ${TTS&&canPlay(s.n)?`<div class="mbox tales"><h4>📖 Cerita</h4><p class="note">Diputar berurutan sampai ayat terakhir. Pilih yang ingin didengar:</p>
    <div class="ctrl">${TALES.map(([k,x])=>`<button class="btn" data-tale="${k}">▶ ${x}</button>`).join('')}${storyBtn(s)}</div></div>`:''}
-  ${canTell(s.n)?'<p class="note">Suara pembaca arti dan tafsir dibuat dengan komputer.</p>':''}
   <div class="ctrl">
   <button class="btn tog" id="ml" aria-pressed="${M.lat}">Latin</button><span class="note">Ayat ${M.i+1} dari ${s.v.length}</span></div>
   <div class="ayah cur"><p class="ar"><span class="nb">${a+1}</span>${esc(v[0])}</p>${M.lat?`<div class="tr">${esc(v[1])}</div>`:''}</div>
@@ -563,9 +554,9 @@ function mean(s,pn){
  const on=(id,f)=>{const b=pn.querySelector('#'+id);if(b)b.onclick=f};
  const step=d=>{stopAu();show(M.i+d)};
  const show=i=>{if(!pn.isConnected)return false;M.i=i;M.open=false;mean(s,pn);pn.scrollIntoView({block:'start',behavior:'smooth'})};
- on('mp',()=>play(s.n,a+1,1));on('sa',()=>{speak(v[2],()=>mark(),{k:'a',n:s.n,a:a+1});mark('arti')});
+ on('mp',()=>play(s.n,a+1,1));on('sa',()=>{speak(v[2],()=>mark());mark('arti')});
  const full=()=>{if(pn.isConnected&&!M.open){M.open=true;mean(s,pn)}};      // the whole text on screen while it is read
- on('sf',()=>{stopAu();const my=TOK;loadTafsir(s.n).then(()=>{if(my!==TOK)return;full();speak(TF[s.n][a],()=>mark(),{k:'t',n:s.n,a:a+1});mark('tafsir')},()=>toast('Tafsir belum bisa dibuka. Cek internet, lalu coba lagi.'))});
+ on('sf',()=>{stopAu();const my=TOK;loadTafsir(s.n).then(()=>{if(my!==TOK)return;full();speak(TF[s.n][a],()=>mark());mark('tafsir')},()=>toast('Tafsir belum bisa dibuka. Cek internet, lalu coba lagi.'))});
  // neighbouring ayat can share one tafsir: tell it once, after the last of them
  const tale=i=>loadTafsir(s.n).then(()=>{const x=TF[s.n],k=s.o+i;if(i+1<s.v.length&&x[k+1]===x[k]&&s.v[i+1][0]!==s.v[i][0])return '';full();return x[k]});
  on('st',stopAu);

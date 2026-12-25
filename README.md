@@ -8,5 +8,3 @@ Tombol "Dengar arti", "Dengar tafsir" dan "Cerita" membacakan terjemahan dan taf
 Dibuka di: https://nurhudafaizal-hub.github.io/hafalan_anak/
 
 Sumber: teks Arab mushaf Hafs KFGQPC (Quranpedia.net), terjemahan Kementerian Agama RI (QuranEnc.com), tafsir Al-Mukhtashar terjemahan Indonesia V1.0.0 (QuranEnc.com), murattal EveryAyah.com.
-
-Suara pendongeng untuk arti dan tafsir (Al-Fatihah dan surat 78-114, folder `cerita/`) adalah suara buatan komputer, dibuat dengan Supertonic 3 (Supertone Inc., lisensi model OpenRAIL-M). Surat lain dibacakan oleh suara bahasa Indonesia di perangkat.
