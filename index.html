@@ -42,7 +42,9 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbox h4{margin:0 0 4px;font-size:17px;line-height:1.2}
 .mbox p{margin:0;max-width:68ch}.mbox.arti p{font-size:19px;font-weight:500}
 .tfx.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
-.tales .ctrl{margin:0}
+.tales .ctrl,.rd .ctrl{margin:0}
+.rd select{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:44px;padding:4px 10px;max-width:100%;margin-top:10px}
+.rd .note:empty{display:none}.rd .note{margin-top:8px}
 .mbox .btn.run{background:var(--coral2);margin:0}
 .mbox .btn{background:var(--card);margin-top:10px}
 .opt.idt{text-align:start;padding:12px 16px}
@@ -280,14 +282,38 @@ const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 const idVoices=()=>TTS?speechSynthesis.getVoices().filter(v=>/^(id|in)([-_]|$)/i.test(v.lang)):[];
 /* natural and male voices first */
 const rank=v=>(/natural|neural|enhanced|premium|wavenet/i.test(v.name)?4:0)+(/\b(ardi|andika|male|pria|laki)\b/i.test(v.name)?3:0)+(v.localService?1:0);
+const vid=v=>v.voiceURI||v.name;
 const idVoice=()=>{const all=TTS?speechSynthesis.getVoices():[],id=idVoices().sort((a,b)=>rank(b)-rank(a));
- return{none:all.length>0&&!id.length,v:id[0]}};
+ return{none:all.length>0&&!id.length,v:P.suara&&id.find(v=>vid(v)===P.suara)||id[0]}};
 if(TTS)speechSynthesis.getVoices();                // the list loads in the background
-/* short pieces: some engines go silent in the middle of a long text */
-const pieces=x=>{const out=[];let cur='';
- for(const w of x.replace(/[()\[\]{}"“”«»*]/g,'').replace(/\s+/g,' ').trim().split(' ')){cur+=(cur?' ':'')+w;
-  if(/[.!?;:]$/.test(w)&&cur.length>40||/,$/.test(w)&&cur.length>90||cur.length>170){out.push(cur);cur=''}}
- if(cur)out.push(cur);return out};
+/* what looks right on paper but is read badly: brackets, Arabic transliteration marks, dashes around an aside, citations */
+const PLAIN={'ā':'a','Ā':'A','ī':'i','Ī':'I','ū':'u','Ū':'U','ṣ':'s','Ṣ':'S','ḥ':'h','Ḥ':'H','ṭ':'t','Ṭ':'T','ẓ':'z','ḍ':'d','ṡ':'s','Ṡ':'S','ż':'z','Ż':'Z'};
+const spoken=x=>x.replace(/[āĀīĪūŪṣṢḥḤṭṬẓḍṡṠżŻ]/g,c=>PLAIN[c]).replace(/[\u00ad\u0650`’‘'()\[\]{}*]/g,'')
+ .replace(/\bQS\.?\s*([^:.;]+?)(?::| ayat)\s*(\d+)/g,'surat $1 ayat $2').replace(/([a-z])\.([A-Z])/g,'$1. $2').replace(/\//g,' atau ')
+ .replace(/(\s)1\. /g,'$1pertama, ').replace(/(\s)2\. (?=[A-Z])/g,'$1Kedua, ').replace(/(\s)3\. (?=[A-Z])/g,'$1Ketiga, ')
+ .replace(/(^|\s)[-–]+\s*/g,'$1, ').replace(/[-–]+(?=[\s,.;:?!]|$)/g,', ').replace(/\s+/g,' ').replace(/ +([,.;:?!])/g,'$1').replace(/,(?:\s*,)+/g,',').replace(/([.;:?!]),/g,'$1').replace(/,([.;:?!])/g,'$1').replace(/^[,\s]+/,'').trim();
+/* Storytelling: one utterance per phrase, each with its own pace, pitch and pause. A sentence starts a little higher and sinks towards its end,
+   questions rise, the opening and the closing are slow, and there is a pause before quoted speech. Quoted speech keeps the narrator's own voice
+   on purpose: it is often the word of Allah or of a prophet, so never act it out. Short pieces also stop some engines from going silent in a long text. */
+const JOIN=/^(dan|lalu|kemudian|sehingga|karena|agar|supaya|tetapi|sedangkan|ketika|sebagaimana|maka)$/i;
+function tale(text,base=.74){
+ let inQ=false;const w=spoken(text).split(' ').filter(Boolean),out=[];let cur='',k=0;
+ const push=()=>{const e=(cur.match(/[.!?;:,]$/)||[''])[0];
+  let pitch=base+.05-Math.min(k,3)*.03,rate=.88;
+  if(e==='.'){pitch-=.05;rate-=.04}else if(e==='?')pitch+=.12;else if(e==='!'){pitch+=.08;rate+=.04}
+  out.push({x:cur,pitch,rate,gap:{'.':700,'?':850,'!':800,':':450,';':400,',':200}[e]??80});k=/[.!?]/.test(e)?0:k+1;cur=''};
+ w.forEach((raw,i)=>{const n=(raw.match(/["“”]/g)||[]).length,x=raw.replace(/["“”]/g,'');
+  const opens=raw.includes('“')||!inQ&&/^"/.test(raw);
+  if(opens){if(cur&&/[,:]$/.test(cur))push();inQ=true}
+  if(x)cur+=(cur?' ':'')+x;
+  if(raw.includes('”')||n&&!opens||opens&&n>1)inQ=false;
+  if(!cur)return;
+  if(/[.!?;:]$/.test(cur))return push();
+  let rest=0;for(let j=i+1;j<w.length&&rest<14;j++){rest+=w[j].length+1;if(/[.!?;:,]["”]?$/.test(w[j]))break}
+  if(/,$/.test(cur)?cur.length>=28&&rest>=14:cur.length>90&&JOIN.test((w[i+1]||'').replace(/["“”]/g,''))||cur.length>160)push()});
+ if(cur)push();
+ if(out.length){const a=out[0],z=out[out.length-1];a.rate-=.05;z.rate=Math.min(z.rate,.8);if(out.length>1)a.gap+=150}
+ return out}
 let UTT=null;                                      // a live reference, or Chrome may drop the end event
 function speakRaw(text,done){
  halt();const my=TOK;
@@ -295,17 +321,24 @@ function speakRaw(text,done){
  if(!TTS)return fail('Suara arti belum bisa diputar di perangkat ini.');
  const{none,v}=idVoice();
  if(none)return fail('HP ini belum punya suara bahasa Indonesia. Pasang lewat pengaturan Text-to-speech (suara Google), lalu buka lagi aplikasinya.');
- const q=pieces(text);let slow;
+ const q=tale(text,v&&rank(v)>3?.84:.74);let slow;      // natural voices need less bending
  const nx=()=>{if(my!==TOK)return;if(!q.length){if(done)done();return}
-  const x=q.shift(),u=UTT=new SpeechSynthesisUtterance(x);u.lang='id-ID';if(v)u.voice=v;u.rate=.84;u.pitch=.6;     // deep and unhurried
+  const p=q.shift(),u=UTT=new SpeechSynthesisUtterance(p.x);u.lang='id-ID';if(v)u.voice=v;u.rate=p.rate;u.pitch=p.pitch;
   clearTimeout(slow);slow=setTimeout(()=>fail('Suara arti belum bisa diputar di perangkat ini.'),9000);
   u.onstart=()=>clearTimeout(slow);
-  u.onend=()=>{clearTimeout(slow);setTimeout(nx,q.length?/[.!?]$/.test(x)?450:150:0)};
+  u.onend=()=>{clearTimeout(slow);setTimeout(nx,q.length?p.gap:0)};
   u.onerror=()=>{clearTimeout(slow);fail('Suara arti belum bisa diputar. Cek internet atau pengaturan Text-to-speech, lalu coba lagi.')};
   speechSynthesis.speak(u)};
  nx();
 }
 const speak=(text,done)=>{stopAu();speakRaw(text,done)};
+/* choice of the device's Indonesian voices */
+const HELLO='Assalamualaikum. Yuk, duduk yang manis! Hari ini, kita akan mendengarkan sebuah kisah yang indah. Sudah siap?';
+const voiceOpts=()=>{const vs=idVoices().sort((a,b)=>rank(b)-rank(a));
+ return`<option value="">Otomatis</option>`+vs.map((v,i)=>`<option value="${esc(vid(v))}" ${vid(v)===P.suara?'selected':''}>Suara ${i+1}: ${esc(v.name.replace(/^(Microsoft|Google|Android)\s+/,'').slice(0,34))}</option>`).join('')};
+const voiceTip=()=>idVoices().length>1?'':!idVoices().length?'Suara Indonesia belum terlihat di HP ini. Pasang di Setelan HP, bagian Text-to-speech.':'HP ini hanya menyediakan satu suara Indonesia untuk aplikasi. Suara lain biasanya bisa dipilih di Setelan HP, bagian Text-to-speech.';
+const voiceBox=()=>`<div class="mbox rd"><h4>🎙 Suara pembaca</h4><div class="ctrl"><select id="rd" aria-label="Suara pembaca arti dan tafsir">${voiceOpts()}</select><button class="btn" id="rt">▶ Coba dengar</button></div><p class="note" id="rn">${voiceTip()}</p></div>`;
+if(TTS&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{const e=document.querySelector('#rd');if(e){e.innerHTML=voiceOpts();document.querySelector('#rn').textContent=voiceTip()}});
 /* story mode: each ayah, its meaning and, on the tafsir page, its tafsir, to the end of the unit.
    show(i) puts ayah i on screen and returns false once the page is gone; tafsir(i) gives a promise of the text, or '' */
 const TAIL=600;    // wait after the recitation: phones report the end before the last sound has left the speaker, and the voice would cut it off
@@ -542,6 +575,7 @@ function mean(s,pn){
  pn.innerHTML=`<div class="ctrl">${canPlay(s.n)?`<button class="btn pri" id="mp">▶ Dengar ayat ${a+1}</button>`:''}${TTS?'<button class="btn" id="sa">🗣 Dengar arti</button><button class="btn" id="sf">🗣 Dengar tafsir</button>':''}</div>
   ${TTS&&canPlay(s.n)?`<div class="mbox tales"><h4>📖 Cerita</h4><p class="note">Diputar berurutan sampai ayat terakhir. Pilih yang ingin didengar:</p>
    <div class="ctrl">${TALES.map(([k,x])=>`<button class="btn" data-tale="${k}">▶ ${x}</button>`).join('')}${storyBtn(s)}</div></div>`:''}
+  ${TTS?voiceBox():''}
   <div class="ctrl">
   <button class="btn tog" id="ml" aria-pressed="${M.lat}">Latin</button><span class="note">Ayat ${M.i+1} dari ${s.v.length}</span></div>
   <div class="ayah cur"><p class="ar"><span class="nb">${a+1}</span>${esc(v[0])}</p>${M.lat?`<div class="tr">${esc(v[1])}</div>`:''}</div>
@@ -559,7 +593,8 @@ function mean(s,pn){
  on('sf',()=>{stopAu();const my=TOK;loadTafsir(s.n).then(()=>{if(my!==TOK)return;full();speak(TF[s.n][a],()=>mark());mark('tafsir')},()=>toast('Tafsir belum bisa dibuka. Cek internet, lalu coba lagi.'))});
  // neighbouring ayat can share one tafsir: tell it once, after the last of them
  const tale=i=>loadTafsir(s.n).then(()=>{const x=TF[s.n],k=s.o+i;if(i+1<s.v.length&&x[k+1]===x[k]&&s.v[i+1][0]!==s.v[i][0])return '';full();return x[k]});
- on('st',stopAu);
+ on('st',stopAu);on('rt',()=>speak(HELLO));
+ const rd=pn.querySelector('#rd');if(rd)rd.onchange=()=>{P.suara=rd.value;save();speak(HELLO)};
  pn.querySelectorAll('[data-tale]').forEach(b=>b.onclick=()=>{const k=b.dataset.tale;stopAu();story(s,M.i,show,k==='arti'?null:tale,k!=='tafsir')});on('ml',()=>{M.lat=!M.lat;mean(s,pn)});on('more',()=>{M.open=true;mean(s,pn)});
  on('mv',()=>step(-1));on('mx',()=>step(1));
  on('mf',()=>{M.i=0;give(s.key,'mean',1);go({view:'res',n:s.n,p:s.part,mode:'mean',got:1,max:1})});
