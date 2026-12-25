@@ -49,6 +49,25 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbox .btn{background:var(--card);margin-top:10px}
 .opt.idt{text-align:start;padding:12px 16px}
 #pn{scroll-margin-top:76px}
+/* tajwid */
+
+.fo .tw:not(.on){color:inherit}
+.tjb{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;margin:8px 0 12px}
+.tjb summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tjb summary::after{content:"▾";margin-inline-start:auto}.tjb[open] summary::after{content:"▴"}
+.tjs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tjp{border:2px solid var(--line);border-radius:999px;background:var(--card);padding:5px 14px 5px 10px;min-height:42px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;text-align:start;line-height:1.15}
+.tjp[aria-pressed=true]{border-color:currentColor;background:var(--sky2)}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;background:currentColor}
+.tjx p{margin:4px 0;max-width:68ch}.tjx h4{margin:6px 0 2px;font-size:18px;line-height:1.2}
+.tjx .ar{font-size:clamp(24px,5vw,30px);line-height:2;text-align:start;margin:0}
+.huruf{font-family:"Amiri Quran",serif;font-size:22px;line-height:1.9;direction:rtl;unicode-bidi:isolate;word-spacing:.25em}
+.kml{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:0 0 26px}
+.km{background:var(--card);border:1px solid var(--line);border-inline-start:8px solid var(--c);border-radius:18px;padding:12px 16px}
+.km h4{color:var(--c);font-size:19px;margin:0 0 2px;line-height:1.2}
+.km .ctrl{margin:4px 0 0}.km .btn{font-size:15px;padding:6px 12px;gap:8px;display:inline-flex;align-items:center;flex-wrap:wrap}.km .btn .ar{font-size:26px;line-height:1.9}
+.tjopen{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px;margin-top:16px;font-weight:800;width:100%;min-height:52px}
+.rb{background:linear-gradient(90deg,#c13c1f,#85550d,#1e7215,#2563eb,#7214f8,#c20f83);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* hero */
 .hero{padding:26px 0 6px;text-align:center}
 .hero .nm{font-size:clamp(36px,9vw,64px);line-height:1.1;margin:0 0 12px;color:var(--pri2);font-weight:800;text-wrap:balance}
@@ -169,7 +188,7 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:14px}
   <span class="pill" title="Total bintang"><span class="star">★</span><span id="tot">0</span></span>
 </div></header>
 <main id="app"><p class="wrap" style="padding:30px 16px">Memuat…</p></main>
-<footer><div class="wrap">Teks Arab: mushaf Hafs KFGQPC melalui Quranpedia.net. Terjemahan Indonesia: Kementerian Agama RI melalui QuranEnc.com . Pembaca arti dan tafsir: suara buatan komputer (Supertonic 3) atau suara perangkat. Tafsir: terjemahan Indonesia Al-Mukhtashar V1.0.0, QuranEnc.com. Murattal: EveryAyah.com. Progres tersimpan di perangkat ini.</div></footer>
+<footer><div class="wrap">Teks Arab: mushaf Hafs KFGQPC melalui Quranpedia.net. Terjemahan Indonesia: Kementerian Agama RI melalui QuranEnc.com . Pembaca arti dan tafsir: suara buatan komputer (Supertonic 3) atau suara perangkat. Tafsir: terjemahan Indonesia Al-Mukhtashar V1.0.0, QuranEnc.com. Murattal: EveryAyah.com. Letak hukum tajwid: <a href="https://github.com/quran-ws/quran-tajweed" target="_blank" rel="noopener">tajweed-annotations</a> © Quranpedia (<a href="https://creativecommons.org/licenses/by/4.0/deed.id" target="_blank" rel="noopener">CC BY 4.0</a>), disesuaikan, dan diperiksa silang dengan <a href="https://github.com/cpfair/quran-tajweed" target="_blank" rel="noopener">quran-tajweed</a> karya Collin Fair (CC BY 4.0). Progres tersimpan di perangkat ini.</div></footer>
 <div class="conf" id="conf"></div>
 <audio id="au" preload="none"></audio>
 <script>
@@ -195,7 +214,102 @@ const inJuz=j=>{const out=[];S.forEach(s=>{const ps=s.p.map((_,i)=>i).filter(i=>
 let ALL;
 let ALLT;const TF={};
 const loadTafsir=n=>TF[n]?Promise.resolve():!REMOTE?(ALLT=ALLT||fetch('tafsir/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>d.forEach((v,i)=>TF[i+1]=v)).catch(e=>{ALLT=null;throw e})):fetch(`tafsir/${pad(n)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TF[n]=d});
-const load=n=>TXT[n]?Promise.resolve():!REMOTE?(ALL=ALL||fetch('data/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>d.forEach((v,i)=>TXT[i+1]=v)).catch(e=>{ALL=null;throw e})):fetch(`data/${pad(n)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TXT[n]=d});
+const loadText=n=>TXT[n]?Promise.resolve():!REMOTE?(ALL=ALL||fetch('data/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>d.forEach((v,i)=>TXT[i+1]=v)).catch(e=>{ALL=null;throw e})):fetch(`data/${pad(n)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TXT[n]=d});
+/* ---- tajwid ---- TJ[surah][ayah-1] = "ik10+2 mt21+1": rule, start, length inside the ayah text; the rule whose colour wins comes first.
+   Made by make_tajwid.py from published annotations. The Arabic text itself is never changed, only wrapped in coloured spans. */
+const TJ={};let ALLJ;
+const loadTajwid=n=>TJ[n]?Promise.resolve():!REMOTE?(ALLJ=ALLJ||fetch('tajwid/all.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>d.forEach((v,i)=>TJ[i+1]=v)).catch(e=>{ALLJ=null;throw e})):fetch(`tajwid/${pad(n)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TJ[n]=d});
+const load=n=>Promise.all([loadText(n),loadTajwid(n).catch(()=>{})]);      // without the colours the ayat still open
+/* code: [colour, name, how to read it, letters (as they follow or occur)] */
+const HUKUM=[
+ ['Nun mati dan tanwin',[
+  ['ih','#1e7215','Izhar halqi','Nun mati atau tanwin bertemu huruf tenggorokan. Bunyi "n" dibaca jelas, tanpa dengung.','ء ه ع ح غ خ'],
+  ['im','#394a04','Izhar mutlak','Nun mati bertemu ya atau wau di dalam satu kata. Bunyi "n" dibaca jelas, tidak dilebur.','ي و'],
+  ['ig','#f117c2','Idgham bighunnah','Nun mati atau tanwin bertemu salah satu huruf ini di kata berikutnya. Bunyi "n" dilebur ke huruf itu sambil didengungkan sekitar 2 harakat.','ي ن م و'],
+  ['il','#85550d','Idgham bilaghunnah','Nun mati atau tanwin bertemu lam atau ra. Bunyi "n" dilebur ke huruf itu tanpa dengung.','ل ر'],
+  ['iq','#0a8dc9','Iqlab','Nun mati atau tanwin bertemu ba. Bunyi "n" berubah menjadi "m" samar dan didengungkan sekitar 2 harakat. Di mushaf ada tanda mim kecil.','ب'],
+  ['ik','#f92d00','Ikhfa haqiqi','Nun mati atau tanwin bertemu salah satu dari 15 huruf ini. Bunyi "n" disamarkan sambil didengungkan sekitar 2 harakat.','ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك']]],
+ ['Mim mati',[
+  ['ks','#c20f83','Ikhfa syafawi','Mim mati bertemu ba. Bunyi "m" disamarkan di bibir sambil didengungkan sekitar 2 harakat.','ب'],
+  ['ds','#9c11bc','Idgham mimi','Mim mati bertemu mim. Kedua mim dilebur menjadi satu dan didengungkan sekitar 2 harakat. Disebut juga idgham mitslain.','م'],
+  ['zs','#03947e','Izhar syafawi','Mim mati bertemu huruf selain mim dan ba. Bunyi "m" dibaca jelas dengan bibir tertutup, tanpa dengung.','']]],
+ ['Dengung dan pantulan',[
+  ['gh','#179b0a','Ghunnah','Nun atau mim bertasydid. Tahan dan dengungkan sekitar 2 harakat.','نّ مّ'],
+  ['qs','#7214f8','Qalqalah sughra','Huruf qalqalah yang bersukun, dan bacaan tidak berhenti di situ. Bunyinya dipantulkan ringan.','ق ط ب ج د'],
+  ['qk','#60209e','Qalqalah kubra','Huruf qalqalah di akhir ayat, saat kita berhenti. Bunyinya dipantulkan lebih kuat.','ق ط ب ج د']]],
+ ['Mad (bacaan panjang)',[
+  ['mt','#2563eb','Mad thabi\'i','Mad asli. Dibaca panjang 2 harakat.','ا و ي'],
+  ['mb','#9a67ff','Mad badal','Hamzah bertemu huruf mad dalam satu kata. Dibaca panjang 2 harakat.',''],
+  ['mi','#ce1cfe','Mad iwad','Tanwin fathah di akhir ayat. Saat berhenti, tanwinnya diganti bunyi "a" panjang 2 harakat.',''],
+  ['mq','#1201e6','Mad shilah qashirah','Kata ganti "hu" atau "hi" yang diikuti wau kecil atau ya kecil. Dibaca panjang 2 harakat.',''],
+  ['mw','#b9020f','Mad wajib muttasil','Huruf mad bertemu hamzah dalam satu kata. Dibaca panjang 4 atau 5 harakat.',''],
+  ['mj','#c1693f','Mad jaiz munfasil','Huruf mad di akhir kata bertemu hamzah di awal kata berikutnya. Dibaca panjang 4 atau 5 harakat.',''],
+  ['mh','#87086a','Mad shilah thawilah','Kata ganti "hu" atau "hi" yang panjang, lalu bertemu hamzah di kata berikutnya. Dibaca panjang 4 atau 5 harakat.',''],
+  ['ma','#ff0477','Mad aridh lissukun','Huruf mad sebelum huruf terakhir ayat. Saat berhenti, dibaca panjang 2, 4, atau 6 harakat.',''],
+  ['ml','#99516d','Mad layyin','Wau mati atau ya mati setelah fathah, tepat sebelum huruf terakhir ayat. Saat berhenti, dibaca panjang 2, 4, atau 6 harakat.','و ي'],
+  ['mz','#6f2f33','Mad lazim','Huruf mad bertemu huruf bertasydid atau sukun asli dalam satu kata, juga pada huruf pembuka surat. Dibaca panjang 6 harakat.','']]],
+ ['Lam pada "al"',[
+  ['ls','#8c8723','Alif lam syamsiyah','Lam pada "al" tidak dibunyikan. Bunyinya masuk ke huruf berikutnya yang bertasydid.','ت ث د ذ ر ز س ش ص ض ط ظ ل ن'],
+  ['lq','#006985','Alif lam qamariyah','Lam pada "al" bersukun dan dibaca jelas.','ء ب ج ح خ ع غ ف ق ك م و ه ي']]],
+ ['Idgham huruf lain',[
+  ['is','#0c3d96','Idgham mutamatsilain','Dua huruf yang sama bertemu, yang pertama mati. Keduanya dilebur menjadi satu.',''],
+  ['ij','#7364b1','Idgham mutajanisain','Dua huruf yang tempat keluarnya sama tetapi sifatnya berbeda, yang pertama mati. Huruf pertama dilebur ke huruf kedua.',''],
+  ['iu','#bd61bc','Idgham mutaqaribain','Dua huruf yang berdekatan tempat keluar atau sifatnya, yang pertama mati. Huruf pertama dilebur ke huruf kedua.','']]],
+ ['Tidak dibaca',[
+  ['hw','#8a8f98','Huruf tidak dibaca','Hamzah washal di tengah bacaan dan huruf yang hanya ditulis. Saat bacaan disambung, lewati saja. Bila memulai bacaan dari hamzah washal, ia dibaca.','']]]];
+const HK={};HUKUM.forEach(g=>g[1].forEach(h=>HK[h[0]]={c:h[1],t:h[2],d:h[3],h:h[4]}));
+const CONTOH={"hw":[[89,1,"وَٱلۡفَجۡرِ",2,1],[93,1,"وَٱلضُّحَىٰ",2,1],[103,1,"وَٱلۡعَصۡرِ",2,1]],"mz":[[93,7,"ضَآلࣰّا",2,2],[80,33,"ٱلصَّآخَّةُ",5,2],[79,34,"ٱلطَّآمَّةُ",5,2]],"mw":[[78,26,"جَزَآءࣰ",4,2],[80,30,"وَحَدَآئِقَ",6,2],[78,1,"يَتَسَآءَلُونَ",6,2]],"mj":[[94,3,"ٱلَّذِيٓ أَنقَضَ",6,2],[80,11,"كَلَّآ إِنَّهَا",5,2],[84,16,"فَلَآ أُقۡسِمُ",4,2]],"mh":[[89,26,"وَثَاقَهُۥٓ أَحَدࣱ",9,2],[90,7,"يَرَهُۥٓ أَحَدٌ",6,2],[104,3,"مَالَهُۥٓ أَخۡلَدَهُۥ",7,2]],"ma":[[114,2,"ٱلنَّاسِ",5,1],[83,5,"عَظِيمࣲ",4,1],[95,2,"سِينِينَ",5,1]],"ml":[[106,1,"قُرَيۡشٍ",4,2],[90,9,"وَشَفَتَيۡنِ",8,2],[90,10,"ٱلنَّجۡدَيۡنِ",9,2]],"mi":[[78,26,"وِفَاقًا",5,3],[86,16,"كَيۡدࣰا",4,3],[78,34,"دِهَاقࣰا",5,3]],"iq":[[80,16,"كِرَامِۭ بَرَرَةࣲ",5,3],[81,9,"ذَنۢبࣲ",2,2],[91,12,"ٱنۢبَعَثَ",1,2]],"ik":[[78,34,"وَكَأۡسࣰا دِهَاقࣰا",6,2],[79,37,"مَن طَغَىٰ",2,1],[82,11,"كِرَامࣰا كَٰتِبِينَ",5,2]],"ig":[[78,26,"جَزَآءࣰ وِفَاقًا",6,5],[83,9,"كِتَٰبࣱ مَّرۡقُومࣱ",5,6],[80,28,"وَعِنَبࣰا وَقَضۡبࣰا",6,6]],"il":[[85,16,"فَعَّالࣱ لِّمَا",6,6],[83,1,"وَيۡلࣱ لِّلۡمُطَفِّفِينَ",4,6],[107,4,"فَوَيۡلࣱ لِّلۡمُصَلِّينَ",6,6]],"ih":[[83,5,"لِيَوۡمٍ عَظِيمࣲ",6,2],[89,2,"وَلَيَالٍ عَشۡرࣲ",7,2],[101,11,"نَارٌ حَامِيَةُۢ",3,2]],"im":[[79,38,"ٱلدُّنۡيَا",5,2],[37,97,"بُنۡيَٰنࣰا",2,2],[61,4,"بُنۡيَٰنࣱ",2,2]],"ks":[[79,14,"هُم بِٱلسَّاهِرَةِ",2,1],[81,22,"صَاحِبُكُم بِمَجۡنُونࣲ",9,1],[84,24,"فَبَشِّرۡهُم بِعَذَابٍ",11,1]],"ds":[[104,8,"عَلَيۡهِم مُّؤۡصَدَةࣱ",8,5],[85,20,"وَرَآئِهِم مُّحِيطُۢ",10,5],[83,4,"أَنَّهُم مَّبۡعُوثُونَ",7,5]],"zs":[[91,1,"وَٱلشَّمۡسِ",7,2],[100,5,"جَمۡعًا",2,2],[79,5,"أَمۡرࣰا",2,2]],"is":[[90,8,"نَجۡعَل لَّهُۥ",6,5],[79,18,"هَل لَّكَ",2,5],[89,17,"بَل لَّا",2,5]],"ij":[[109,4,"عَبَدتُّمۡ",4,4],[74,14,"وَمَهَّدتُّ",7,4],[37,56,"كِدتَّ",2,4]],"iu":[[77,20,"نَخۡلُقكُّم",6,4],[23,93,"قُل رَّبِّ",2,5],[23,97,"وَقُل رَّبِّ",4,5]],"gh":[[114,2,"ٱلنَّاسِ",2,3],[79,37,"فَأَمَّا مَن",4,3],[89,30,"جَنَّتِي",2,3]],"qk":[[112,2,"ٱلصَّمَدُ",7,2],[85,18,"وَثَمُودَ",7,2],[86,3,"ٱلثَّاقِبُ",8,2]],"qs":[[89,1,"وَٱلۡفَجۡرِ",7,2],[89,30,"وَٱدۡخُلِي",3,2],[86,3,"ٱلنَّجۡمُ",5,2]],"mb":[[106,1,"لِإِيلَٰفِ",4,1],[78,22,"مَــَٔابࣰا",6,1],[96,7,"رَّءَاهُ",5,1]],"mq":[[80,35,"وَأُمِّهِۦ",9,1],[101,9,"فَأُمُّهُۥ",9,1],[96,17,"نَادِيَهُۥ",9,1]],"ls":[[93,1,"وَٱلضُّحَىٰ",3,1],[114,2,"ٱلنَّاسِ",1,1],[112,2,"ٱلصَّمَدُ",1,1]],"lq":[[89,1,"وَٱلۡفَجۡرِ",3,2],[103,1,"وَٱلۡعَصۡرِ",3,2],[101,1,"ٱلۡقَارِعَةُ",1,2]],"mt":[[93,1,"وَٱلضُّحَىٰ",9,2],[101,1,"ٱلۡقَارِعَةُ",5,1],[80,9,"يَخۡشَىٰ",6,2]]};
+{const st=document.createElement('style');st.textContent=Object.entries(HK).map(([k,h])=>`.tw-${k}{color:${h.c}}`).join('');document.head.append(st)}
+const tjOn=()=>P.tajwid!==false;
+const marks=(n,i)=>((TJ[n]||[])[i]||'').split(' ').filter(Boolean).map(x=>{const m=/^(..)(\d+)\+(\d+)$/.exec(x);return{k:m[1],a:+m[2],b:+m[2]+ +m[3]}});
+/* Chrome and Firefox join Arabic letters across a change of colour. Safari does not, so there (measured, not guessed) a zero-width joiner goes
+   into the drawing at such a cut, and lam-alif keeps one colour so that it stays one shape. */
+let CUTS=null;
+function cuts(){if(CUTS===null){const d=document.createElement('div');d.className='ar';d.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';
+ d.innerHTML='<span>\u0633\u0633</span><br><span><span style="color:red">\u0633</span><span style="color:blue">\u0633</span></span>';document.body.append(d);
+ const[x,y]=[...d.children].filter(e=>e.tagName==='SPAN').map(e=>e.getBoundingClientRect().width);d.remove();CUTS=Math.abs(x-y)>1}return CUTS}
+const NOFWD='\u0621\u0622\u0623\u0624\u0625\u0627\u0629\u062f\u0630\u0631\u0632\u0648\u0671 \u00a0\u06e5\u06e6\u06de\u06e9';
+function tint(t,L){if(!L.length)return esc(t);
+ const w=Array(t.length).fill('');L.forEach(m=>{for(let i=m.a;i<m.b;i++)w[i]=w[i]||m.k});
+ const mark=/\p{M}/u,z=cuts();
+ if(z)for(const m of t.matchAll(/\u0644\p{M}*[\u0622\u0623\u0625\u0627\u0671]\p{M}*/gu)){const e=m.index+m[0].length,k=w[e-1]||w[m.index];for(let i=m.index;i<e;i++)w[i]=k}
+ let out='',i=0,glue=false;
+ while(i<t.length){let j=i+1;while(j<t.length&&w[j]===w[i])j++;
+  let q=j-1;while(q>i&&mark.test(t[q]))q--;
+  const join=z&&j<t.length&&!NOFWD.includes(t[q])&&!' \u00a0\u0621\u06de\u06e9\u06e5\u06e6'.includes(t[j]);
+  const x=(glue?'\u200d':'')+esc(t.slice(i,j))+(join?'\u200d':'');glue=join;
+  out+=w[i]?`<span class="tw tw-${w[i]}" data-c="${w[i]}">${x}</span>`:x;i=j}
+ return out}
+const ayahHtml=(n,i,t)=>tjOn()?tint(t,marks(n,i)):esc(t);
+/* the words around one place, with only that rule coloured */
+function piece(t,m){let a=m.a,b=m.b;while(a>0&&!/[ \u00a0]/.test(t[a-1]))a--;while(b<t.length&&!/[ \u00a0]/.test(t[b]))b++;return tint(t.slice(a,b),[{k:m.k,a:m.a-a,b:m.b-a}])}
+let TJOPEN=false;
+function tjBox(n,i,open){if(!tjOn()||!TJ[n])return '';const L=marks(n,i).sort((x,y)=>x.a-y.a),ks=[...new Set(L.map(m=>m.k))];
+ if(!ks.length)return '';
+ return `<details class="tjb" id="tj" ${open||TJOPEN?'open':''}><summary><span class="rb">Tajwid di ayat ${i+1}</span> <span class="note">${ks.length} hukum</span></summary>
+ <p class="note">Ketuk nama hukum, atau huruf berwarna di ayat, untuk melihat cara membacanya.</p>
+ <div class="tjs">${ks.map(k=>`<button class="tjp" data-c="${k}" aria-pressed="false"><span class="dot tw-${k}"></span>${HK[k].t}</button>`).join('')}</div>
+ <div class="tjx" aria-live="polite"></div><button class="btn" id="tjk">📖 Kamus tajwid</button></details>`}
+function tjBind(pn,n,i,t){const box=pn.querySelector('#tj'),ay=pn.querySelector('.ayah.cur');if(!box)return;
+ const L=marks(n,i).sort((x,y)=>x.a-y.a);let cur='';
+ const pickRule=k=>{cur=cur===k?'':k;ay.classList.toggle('fo',!!cur);
+  ay.querySelectorAll('.tw').forEach(e=>e.classList.toggle('on',e.dataset.c===cur));
+  box.querySelectorAll('.tjp').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+  const h=HK[cur];box.querySelector('.tjx').innerHTML=!h?'':`<h4 class="tw-${cur}">${h.t}</h4><p>${h.d}</p>${h.h?`<p>Hurufnya: <span class="huruf">${h.h}</span></p>`:''}
+   <p class="ar">${[...new Set(L.filter(m=>m.k===cur).map(m=>piece(t,m)))].join(' <span class="note">·</span> ')}</p>`};
+ box.querySelectorAll('.tjp').forEach(b=>b.onclick=()=>pickRule(b.dataset.c));
+ box.ontoggle=()=>{if(V.mode!=='mean')TJOPEN=box.open};
+ box.querySelector('#tjk').onclick=()=>go({view:'tajwid',from:V});
+ ay.querySelectorAll('.tw').forEach(e=>e.onclick=ev=>{if(ay.classList.contains('hid'))return;ev.stopPropagation();box.open=true;if(cur!==e.dataset.c)pickRule(e.dataset.c);box.scrollIntoView({block:'nearest',behavior:'smooth'})})}
+/* dictionary of all the rules */
+function kamus(){$('#ttl').textContent='Kamus tajwid';
+ app.innerHTML=`<section class="sec"><div class="wrap"><h3>Kamus tajwid</h3><p class="sub">Setiap warna di ayat adalah satu hukum bacaan. Ketuk contohnya untuk mendengar ayatnya. Satu harakat kira-kira satu ketukan.</p>
+ ${HUKUM.map(([g,R])=>`<p class="jt">${g}</p><div class="kml">${R.map(([k,c,t,d,h])=>`<div class="km" style="--c:${c}"><h4>${t}</h4><p class="note" style="margin:2px 0;color:var(--ink);font-size:15.5px">${d}</p>
+  ${h?`<p style="margin:0"><span class="note">Huruf:</span> <span class="huruf">${h}</span></p>`:''}
+  <div class="ctrl">${CONTOH[k].map(([s,a,w,x,l])=>`<button class="btn" data-s="${s}" data-a="${a}" ${canPlay(s)?'':'disabled'}><span class="ar">${tint(w,[{k,a:x,b:x+l}])}</span><span class="note">${esc(BY[s].la)} ${a}</span></button>`).join('')}</div></div>`).join('')}</div>`).join('')}
+ <p class="note">Panjang mad mengikuti riwayat Hafs yang umum dipakai. Tebal dan tipis (tafkhim dan tarqiq) belum diberi warna. Belajar tajwid paling baik bersama guru ngaji yang mendengar bacaanmu.</p></div></section>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>play(+b.dataset.s,+b.dataset.a,1))}
+
 const MODES=[
  {k:'learn',t:'Dengar & Hafal',d:'Baca per ayat, ulangi, lalu tutup teks',c:'#4aa8ff'},
  {k:'mean',t:'Arti & Tafsir',d:'Pahami isi setiap ayat',c:'#e0559a'},
@@ -541,7 +655,7 @@ const icon={
 
 let V={view:'home'};
 function go(v){stopAu();V=v;render();window.scrollTo(0,0)}
-const up=()=>V.view==='dl'?V.back||{view:'home'}:V.view==='game'||V.view==='res'?{view:'surah',n:V.n,p:V.p}:V.view==='surah'&&multi(V.n)?{view:'parts',n:V.n,at:V.p}:{view:'home'};
+const up=()=>V.view==='tajwid'?V.from:V.view==='dl'?V.back||{view:'home'}:V.view==='game'||V.view==='res'?{view:'surah',n:V.n,p:V.p}:V.view==='surah'&&multi(V.n)?{view:'parts',n:V.n,at:V.p}:{view:'home'};
 $('#back').onclick=()=>go(up());
 
 function render(){
@@ -551,6 +665,7 @@ function render(){
  vb.onclick=()=>setVoice(VOICES[(VOICES.findIndex(v=>v.k===P.voice)+1)%VOICES.length].k);
  if(V.view==='home'){home();if(window.onHome)window.onHome();return}
  if(V.view==='dl')return unduh();
+ if(V.view==='tajwid')return kamus();
  const n=V.n;$('#ttl').textContent=BY[n].la;
  if(V.view==='parts')return parts(BY[n]);
  if(!TXT[n]){app.innerHTML='<p class="wrap" style="padding:30px 16px">Memuat…</p>';
@@ -579,7 +694,8 @@ function home(){
   <h2>Yuk, hafalan sambil bermain!</h2>
   <p>Seluruh Al-Qur'an, 30 juz. Mulai dari surat terpendek, sedikit demi sedikit setiap hari.</p>
   <button class="cta" id="cta">${started?'Lanjutkan':'Mulai'}: ${esc(partName(cur.n,cur.p))} ›</button>
-  <div class="kids">${CARDS.map(([k,h,d])=>`<button class="kid" data-k="${k}">${KID[k]()}<b>${h}</b><span>${d}</span></button>`).join('')}</div></div></section>
+  <div class="kids">${CARDS.map(([k,h,d])=>`<button class="kid" data-k="${k}">${KID[k]()}<b>${h}</b><span>${d}</span></button>`).join('')}</div>
+  <button class="tjopen" id="tjh">🎨 <span class="rb">Kamus tajwid: arti setiap warna di ayat</span> ›</button></div></section>
   <section class="sec"><div class="wrap"><h3>Peta surat</h3>
   <p class="sub">Pilih juz, atau cari nama suratnya.</p>
   ${canSave?'<div class="ctrl"><button class="btn" id="hu">⬇ Unduh audio per juz atau per surat</button></div>':''}
@@ -594,6 +710,7 @@ function home(){
   app.querySelectorAll('.sv').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,p=+b.dataset.p;multi(n)?go({view:'parts',n,at:p||undefined}):openUnit(n,0)})};
  list();
  if($('#hu'))$('#hu').onclick=()=>toUnduh();
+ $('#tjh').onclick=()=>go({view:'tajwid',from:V});
  $('#cta').onclick=()=>openUnit(cur.n,cur.p);
  /* each character card opens the current surah straight in its own activity */
  app.querySelectorAll('.kid').forEach(b=>b.onclick=()=>{const k=b.dataset.k,{n,p}=cur;
@@ -642,14 +759,15 @@ function learn(s,pn){
   <button class="btn" id="tm">Ulangi ${L.times}×</button><button class="btn" id="all">▶ ${multi(s.n)?'Seluruh bagian':'Seluruh surat'}</button>${storyBtn(s)}`:canTell(s.n)?`<button class="btn" id="sa">🗣 Dengar arti ${s.o+L.i+1}</button>`:''}
   <button class="btn tog" id="hd" aria-pressed="${L.hide}">Tutup teks</button>
   <button class="btn tog" id="ar" aria-pressed="${L.arti}">Arti</button>
-  <button class="btn tog" id="lt" aria-pressed="${L.lat}">Latin</button></div>
+  <button class="btn tog" id="lt" aria-pressed="${L.lat}">Latin</button>
+  <button class="btn tog" id="tjt" aria-pressed="${tjOn()}">Tajwid</button></div>
   <div class="ctrl" id="svp"></div>
   ${A?'':REMOTE||LOCAL(s.n)?'<p class="note">Suara belum tersedia. Untuk sementara, bacakan bersama ayah, ibu, atau guru.</p>':'<p class="note">Suara surat ini ada di <a href="https://nurhudafaizal-hub.github.io/hafalan_anak/" target="_blank" rel="noopener">versi yang bisa dipasang di HP</a>.</p>'}
   <p class="note">${L.hide?'Teks ditutup. Coba lafalkan ayatnya dulu, lalu ketuk untuk mengecek.':'Ketuk sebuah ayat untuk memilihnya. Baca berulang, lalu tekan "Tutup teks" untuk menguji hafalan.'}</p>
   ${showB?`<p class="ar basm">${esc(BASM)}</p>`:''}
   <div id="al">${s.v.map((v,i)=>`<div class="ayah ${i===L.i?'cur':''} ${L.hide?'hid':''}" data-i="${i}">
-   <p class="ar"><span class="nb">${s.o+i+1}</span>${esc(v[0])}</p>
-   ${L.lat?`<div class="tr">${esc(v[1])}</div>`:''}${L.arti?`<div class="idn">${esc(v[2])}</div>`:''}</div>`).join('')}</div>
+   <p class="ar"><span class="nb">${s.o+i+1}</span>${ayahHtml(s.n,s.o+i,v[0])}</p>
+   ${L.lat?`<div class="tr">${esc(v[1])}</div>`:''}${L.arti?`<div class="idn">${esc(v[2])}</div>`:''}</div>${i===L.i&&!L.hide?tjBox(s.n,s.o+i):''}`).join('')}</div>
   <div class="ctrl" style="justify-content:space-between;margin-top:14px">
    <button class="btn" id="pv" ${L.i===0?'disabled':''}>‹ Sebelumnya</button>
    ${L.i===s.v.length-1?`<button class="btn pri" id="fin">Selesai belajar ★</button>`:`<button class="btn pri" id="nx">Berikutnya ›</button>`}</div>`;
@@ -657,6 +775,7 @@ function learn(s,pn){
  const show=i=>{if(!pn.isConnected)return false;L.i=i;learn(s,pn);const el=pn.querySelector('.ayah.cur');el&&el.scrollIntoView({block:'center',behavior:'smooth'})};
  pn.querySelectorAll('.ayah').forEach(a=>a.onclick=()=>{const i=+a.dataset.i;if(L.hide&&a.classList.contains('hid')&&i===L.i){a.classList.remove('hid');return}sel(i)});
  const on=(id,f)=>{const b=pn.querySelector('#'+id);if(b)b.onclick=f};
+ tjBind(pn,s.n,s.o+L.i,s.v[L.i][0]);on('tjt',()=>{P.tajwid=!tjOn();save();learn(s,pn)});
  saver(pn.querySelector('#svp'),s.n,s.o+1,s.o+s.v.length,'Simpan suara bagian ini');
  on('pl',()=>play(s.n,s.o+L.i+1,L.times));
  on('sa',()=>speak(s.v[L.i][2],null,{k:'a',n:s.n,a:s.o+L.i+1}));on('st',()=>story(s,L.i,show));
@@ -682,8 +801,9 @@ function mean(s,pn){
    <div class="ctrl">${TALES.map(([k,x])=>`<button class="btn" data-tale="${k}">▶ ${x}</button>`).join('')}${storyBtn(s)}</div></div>`:''}
   ${canTell(s.n)?voiceBox():''}
   <div class="ctrl">
-  <button class="btn tog" id="ml" aria-pressed="${M.lat}">Latin</button><span class="note">Ayat ${M.i+1} dari ${s.v.length}</span></div>
-  <div class="ayah cur"><p class="ar"><span class="nb">${a+1}</span>${esc(v[0])}</p>${M.lat?`<div class="tr">${esc(v[1])}</div>`:''}</div>
+  <button class="btn tog" id="ml" aria-pressed="${M.lat}">Latin</button><button class="btn tog" id="tjt" aria-pressed="${tjOn()}">Tajwid</button><span class="note">Ayat ${M.i+1} dari ${s.v.length}</span></div>
+  <div class="ayah cur"><p class="ar"><span class="nb">${a+1}</span>${ayahHtml(s.n,a,v[0])}</p>${M.lat?`<div class="tr">${esc(v[1])}</div>`:''}</div>
+  ${tjBox(s.n,a,true)}
   <div class="mbox arti"><h4>Arti</h4><p>${esc(v[2])}</p></div>
   <div class="mbox tafsir"><h4>${head}</h4><div id="tb">${body}</div></div>
   <p class="note">Tafsir Al-Mukhtashar, dari QuranEnc.com. Bahasanya untuk orang dewasa, jadi baca dan ceritakan bersama ayah, ibu, atau guru.</p>
@@ -691,6 +811,7 @@ function mean(s,pn){
    <button class="btn" id="mv" ${M.i===0?'disabled':''}>‹ Sebelumnya</button>
    ${last?'<button class="btn pri" id="mf">Selesai ★</button>':'<button class="btn pri" id="mx">Berikutnya ›</button>'}</div>`;
  const on=(id,f)=>{const b=pn.querySelector('#'+id);if(b)b.onclick=f};
+ tjBind(pn,s.n,a,v[0]);on('tjt',()=>{P.tajwid=!tjOn();save();mean(s,pn)});
  const step=d=>{stopAu();show(M.i+d)};
  const show=i=>{if(!pn.isConnected)return false;M.i=i;M.open=false;mean(s,pn);pn.scrollIntoView({block:'start',behavior:'smooth'})};
  on('mp',()=>play(s.n,a+1,1));on('sa',()=>{speak(v[2],()=>mark(),{k:'a',n:s.n,a:a+1});mark('arti')});
