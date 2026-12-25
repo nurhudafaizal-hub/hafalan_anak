@@ -1,8 +1,9 @@
-const CACHE = 'quran-v22';        // app shell + text; bump on every release
+const CACHE = 'quran-v23';        // app shell + text; bump on every release
 const AUDIO = 'audio-lokal-v1';  // bundled recitation (Al-Fatihah + Juz 'Amma); survives releases
 const VAULT = 'murattal-v1';     // recitation the user saved from the surah page; never deleted here
 const TAFSIR = 'tafsir-v1';      // about 2 MB of text; bump only when the tafsir itself changes
-const KEEP = [CACHE, AUDIO, VAULT, TAFSIR];
+const STORY = 'cerita-simpan-v1'; // narration the user downloaded; the page reads and writes it itself, never deleted here
+const KEEP = [CACHE, AUDIO, VAULT, TAFSIR, STORY];
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i).padStart(3, '0'));
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './fonts/amiri-quran.woff2',
   ...range(1, 114).map((s) => `./data/${s}.json`)];
@@ -60,7 +61,7 @@ async function ranged(req, resp) {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' && req.method !== 'HEAD') return;
-  if (new URL(req.url).pathname.includes('/cerita/')) return;   // narration: always from the network, never stored
+  if (/\/(cerita|hafalan_suara)\//.test(new URL(req.url).pathname)) return;   // narration: from the network; the page keeps what the user downloads
   e.respondWith((async () => {
     const hit = await caches.match(req, { ignoreVary: true, ignoreMethod: true });
     if (hit) return ranged(req, hit);
