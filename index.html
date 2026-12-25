@@ -281,7 +281,7 @@ const play=(s,a,times,done)=>{stopAu();playRaw(s,a,times,done)};
 const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 const idVoices=()=>TTS?speechSynthesis.getVoices().filter(v=>/^(id|in)([-_]|$)/i.test(v.lang)):[];
 /* natural and male voices first */
-const rank=v=>(/natural|neural|enhanced|premium|wavenet/i.test(v.name)?4:0)+(/\b(ardi|andika|male|pria|laki)\b/i.test(v.name)?3:0)+(v.localService?1:0);
+const rank=v=>(/natural|neural|enhanced|premium|wavenet/i.test(v.name)?4:0)+(/\b(ardi|andika|male|pria|laki)\b/i.test(v.name)?3:0)+(v.localService===(navigator.onLine===false)?1:0);      // online voices sound better, but need internet
 const vid=v=>v.voiceURI||v.name;
 const idVoice=()=>{const all=TTS?speechSynthesis.getVoices():[],id=idVoices().sort((a,b)=>rank(b)-rank(a));
  return{none:all.length>0&&!id.length,v:P.suara&&id.find(v=>vid(v)===P.suara)||id[0]}};
@@ -292,16 +292,16 @@ const spoken=x=>x.replace(/[āĀīĪūŪṣṢḥḤṭṬẓḍṡṠżŻ]/g,c=
  .replace(/\bQS\.?\s*([^:.;]+?)(?::| ayat)\s*(\d+)/g,'surat $1 ayat $2').replace(/([a-z])\.([A-Z])/g,'$1. $2').replace(/\//g,' atau ')
  .replace(/(\s)1\. /g,'$1pertama, ').replace(/(\s)2\. (?=[A-Z])/g,'$1Kedua, ').replace(/(\s)3\. (?=[A-Z])/g,'$1Ketiga, ')
  .replace(/(^|\s)[-–]+\s*/g,'$1, ').replace(/[-–]+(?=[\s,.;:?!]|$)/g,', ').replace(/\s+/g,' ').replace(/ +([,.;:?!])/g,'$1').replace(/,(?:\s*,)+/g,',').replace(/([.;:?!]),/g,'$1').replace(/,([.;:?!])/g,'$1').replace(/^[,\s]+/,'').trim();
-/* Storytelling: one utterance per phrase, each with its own pace, pitch and pause. A sentence starts a little higher and sinks towards its end,
-   questions rise, the opening and the closing are slow, and there is a pause before quoted speech. Quoted speech keeps the narrator's own voice
-   on purpose: it is often the word of Allah or of a prophet, so never act it out. Short pieces also stop some engines from going silent in a long text. */
+/* Storytelling: one utterance per whole sentence, so the engine can use its own melody; v18 cut at commas and bent the pitch far down, and Faizal
+   found that stiff. Only long sentences are cut, at a comma. Pace and pitch change slightly, with a pause between sentences and before quoted speech.
+   Quoted speech keeps the narrator's own voice on purpose: it is often the word of Allah or of a prophet, so never act it out. */
 const JOIN=/^(dan|lalu|kemudian|sehingga|karena|agar|supaya|tetapi|sedangkan|ketika|sebagaimana|maka)$/i;
-function tale(text,base=.74){
- let inQ=false;const w=spoken(text).split(' ').filter(Boolean),out=[];let cur='',k=0;
+function tale(text,base=.88){
+ let inQ=false;const w=spoken(text).split(' ').filter(Boolean),out=[];let cur='';
  const push=()=>{const e=(cur.match(/[.!?;:,]$/)||[''])[0];
-  let pitch=base+.05-Math.min(k,3)*.03,rate=.88;
-  if(e==='.'){pitch-=.05;rate-=.04}else if(e==='?')pitch+=.12;else if(e==='!'){pitch+=.08;rate+=.04}
-  out.push({x:cur,pitch,rate,gap:{'.':700,'?':850,'!':800,':':450,';':400,',':200}[e]??80});k=/[.!?]/.test(e)?0:k+1;cur=''};
+  let pitch=base,rate=.92;
+  if(e==='?')pitch+=.05;else if(e==='!'){pitch+=.04;rate+=.03}
+  out.push({x:cur,pitch,rate,gap:{'.':550,'?':650,'!':600,':':350,';':300,',':120}[e]??60});cur=''};
  w.forEach((raw,i)=>{const n=(raw.match(/["“”]/g)||[]).length,x=raw.replace(/["“”]/g,'');
   const opens=raw.includes('“')||!inQ&&/^"/.test(raw);
   if(opens){if(cur&&/[,:]$/.test(cur))push();inQ=true}
@@ -309,10 +309,10 @@ function tale(text,base=.74){
   if(raw.includes('”')||n&&!opens||opens&&n>1)inQ=false;
   if(!cur)return;
   if(/[.!?;:]$/.test(cur))return push();
-  let rest=0;for(let j=i+1;j<w.length&&rest<14;j++){rest+=w[j].length+1;if(/[.!?;:,]["”]?$/.test(w[j]))break}
-  if(/,$/.test(cur)?cur.length>=28&&rest>=14:cur.length>90&&JOIN.test((w[i+1]||'').replace(/["“”]/g,''))||cur.length>160)push()});
+  let rest=0;for(let j=i+1;j<w.length;j++){rest+=w[j].length+1;if(/[.!?;:]["”]?$/.test(w[j]))break}      // letters left in this sentence
+  if(cur.length+rest>200&&rest>40&&(/,$/.test(cur)?cur.length>=60:cur.length>150&&JOIN.test((w[i+1]||'').replace(/["“”]/g,'')))||cur.length>220)push()});
  if(cur)push();
- if(out.length){const a=out[0],z=out[out.length-1];a.rate-=.05;z.rate=Math.min(z.rate,.8);if(out.length>1)a.gap+=150}
+ if(out.length){const a=out[0],z=out[out.length-1];a.rate-=.05;z.rate=Math.min(z.rate,.88);if(out.length>1)a.gap+=150}
  return out}
 let UTT=null;                                      // a live reference, or Chrome may drop the end event
 function speakRaw(text,done){
@@ -321,7 +321,7 @@ function speakRaw(text,done){
  if(!TTS)return fail('Suara arti belum bisa diputar di perangkat ini.');
  const{none,v}=idVoice();
  if(none)return fail('HP ini belum punya suara bahasa Indonesia. Pasang lewat pengaturan Text-to-speech (suara Google), lalu buka lagi aplikasinya.');
- const q=tale(text,v&&rank(v)>3?.84:.74);let slow;      // natural voices need less bending
+ const q=tale(text,v&&rank(v)>3?.95:.88);let slow;      // a little deeper; more than this sounds like a machine
  const nx=()=>{if(my!==TOK)return;if(!q.length){if(done)done();return}
   const p=q.shift(),u=UTT=new SpeechSynthesisUtterance(p.x);u.lang='id-ID';if(v)u.voice=v;u.rate=p.rate;u.pitch=p.pitch;
   clearTimeout(slow);slow=setTimeout(()=>fail('Suara arti belum bisa diputar di perangkat ini.'),9000);
