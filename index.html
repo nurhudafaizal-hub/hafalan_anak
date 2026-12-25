@@ -42,8 +42,6 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbox h4{margin:0 0 4px;font-size:17px;line-height:1.2}
 .mbox p{margin:0;max-width:68ch}.mbox.arti p{font-size:19px;font-weight:500}
 .tfx.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
-.rd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:10px 0;font-weight:700}.rd .note{font-weight:500;width:100%}
-.rd select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:44px;padding:4px 12px;max-width:100%}
 .tales .ctrl{margin:0}
 .mbox .btn.run{background:var(--coral2);margin:0}
 .mbox .btn{background:var(--card);margin-top:10px}
@@ -204,7 +202,7 @@ const MODES=[
  {k:'guess',t:'Tebak Arti',d:'Cocokkan ayat dengan artinya',c:'#0f9fa8'}];
 const READ=k=>k==='learn'||k==='mean';           // reading activities: 1 star, games: 3
 const MAXS=MODES.reduce((a,m)=>a+(READ(m.k)?1:3),0);
-let P={stars:{},last:null,voice:'alafasy',juz:30,tell:{}};
+let P={stars:{},last:null,voice:'alafasy',juz:30};
 try{P=Object.assign(P,JSON.parse(localStorage.getItem('hafalan.v1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('hafalan.v1',JSON.stringify(P))}catch(e){}};
 const sStars=k=>{const o=P.stars[k]||{};return Object.values(o).reduce((a,b)=>a+b,0)};
@@ -288,7 +286,7 @@ const idVoices=()=>TTS?speechSynthesis.getVoices().filter(v=>/^(id|in)([-_]|$)/i
 /* natural and male voices first */
 const rank=v=>(/natural|neural|enhanced|premium|wavenet/i.test(v.name)?4:0)+(/\b(ardi|andika|male|pria|laki)\b/i.test(v.name)?3:0)+(v.localService?1:0);
 const idVoice=()=>{const all=TTS?speechSynthesis.getVoices():[],id=idVoices().sort((a,b)=>rank(b)-rank(a));
- return{none:all.length>0&&!id.length,v:id.find(v=>v.voiceURI===P.tell.v)||id[0]}};
+ return{none:all.length>0&&!id.length,v:id[0]}};
 if(TTS)speechSynthesis.getVoices();                // the list loads in the background
 /* short pieces: some engines go silent in the middle of a long text */
 const pieces=x=>{const out=[];let cur='';
@@ -298,30 +296,24 @@ const pieces=x=>{const out=[];let cur='';
 let UTT=null;                                      // a live reference, or Chrome may drop the end event
 /* at={k:'a'|'t',n,a}: which narration belongs to this text */
 function speakRaw(text,done,at){
- const c=at&&P.tell.k!=='hp'&&narrated(at.k,at.n);
+ const c=at&&narrated(at.k,at.n);
  if(c)return sound(narFile(at.k,at.n).then(b=>slice(b,c,at.a)),1,done,()=>speakRaw(text,done));      // no file here: the device reads it
  halt();const my=TOK;
  const fail=m=>{if(my!==TOK)return;stopAu();toast(m)};
  if(!TTS)return fail('Suara arti belum bisa diputar di perangkat ini.');
- const{none,v}=idVoice(),deep=P.tell.tone!=='biasa';
+ const{none,v}=idVoice();
  if(none)return fail('HP ini belum punya suara bahasa Indonesia. Pasang lewat pengaturan Text-to-speech (suara Google), lalu buka lagi aplikasinya.');
  const q=pieces(text);let slow;
  const nx=()=>{if(my!==TOK)return;if(!q.length){if(done)done();return}
-  const x=q.shift(),u=UTT=new SpeechSynthesisUtterance(x);u.lang='id-ID';if(v)u.voice=v;u.rate=deep?.84:.92;u.pitch=deep?.7:1;
+  const x=q.shift(),u=UTT=new SpeechSynthesisUtterance(x);u.lang='id-ID';if(v)u.voice=v;u.rate=.84;u.pitch=.6;     // deep and unhurried
   clearTimeout(slow);slow=setTimeout(()=>fail('Suara arti belum bisa diputar di perangkat ini.'),9000);
   u.onstart=()=>clearTimeout(slow);
-  u.onend=()=>{clearTimeout(slow);setTimeout(nx,deep&&q.length?/[.!?]$/.test(x)?450:150:0)};
+  u.onend=()=>{clearTimeout(slow);setTimeout(nx,q.length?/[.!?]$/.test(x)?450:150:0)};
   u.onerror=()=>{clearTimeout(slow);fail('Suara arti belum bisa diputar. Cek internet atau pengaturan Text-to-speech, lalu coba lagi.')};
   speechSynthesis.speak(u)};
  nx();
 }
 const speak=(text,done,at)=>{stopAu();speakRaw(text,done,at)};
-/* reader menu: '' = storyteller, otherwise tone|voice of the device */
-const readerOpts=()=>{const vs=idVoices().sort((a,b)=>rank(b)-rank(a)),cur=P.tell.k==='hp'?`${P.tell.tone}|${P.tell.v||''}`:'';
- const one=(v,l)=>['berat','biasa'].map(x=>{const val=`${x}|${v}`;return`<option value="${esc(val)}" ${val===cur?'selected':''}>${esc(l)}, nada ${x}</option>`}).join('');
- return'<option value="">Pendongeng</option>'+(TTS?vs.length>1?vs.map((v,i)=>one(v.voiceURI,`Suara HP ${i+1}`)).join(''):one('','Suara HP'):'')};
-if(TTS&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{const e=document.querySelector('#rd');if(e)e.innerHTML=readerOpts()});
-
 /* story mode: each ayah, its meaning and, on the tafsir page, its tafsir, to the end of the unit.
    show(i) puts ayah i on screen and returns false once the page is gone; tafsir(i) gives a promise of the text, or '' */
 const TAIL=600;    // wait after the recitation: phones report the end before the last sound has left the speaker, and the voice would cut it off
@@ -335,7 +327,7 @@ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platf
 function story(s,from,show,tafsir,arti=true){
  if(STORY)return stopAu();
  stopAu();
- if(idVoice().none&&(P.tell.k==='hp'||!narrated('a',s.n)))return speakRaw('');            // explains what is missing
+ if(idVoice().none&&!narrated('a',s.n))return speakRaw('');            // explains what is missing
  const me=STORY={};let i=from>=s.v.length-1?0:from;
  try{WAKE=navigator.wakeLock?navigator.wakeLock.request('screen').catch(()=>null):null}catch(e){}
  const later=(f,ms)=>setTimeout(()=>{if(STORY===me)f()},ms);
@@ -558,7 +550,7 @@ function mean(s,pn){
  pn.innerHTML=`<div class="ctrl">${canPlay(s.n)?`<button class="btn pri" id="mp">▶ Dengar ayat ${a+1}</button>`:''}${canTell(s.n)?'<button class="btn" id="sa">🗣 Dengar arti</button><button class="btn" id="sf">🗣 Dengar tafsir</button>':''}</div>
   ${canTell(s.n)&&canPlay(s.n)?`<div class="mbox tales"><h4>📖 Cerita</h4><p class="note">Diputar berurutan sampai ayat terakhir. Pilih yang ingin didengar:</p>
    <div class="ctrl">${TALES.map(([k,x])=>`<button class="btn" data-tale="${k}">▶ ${x}</button>`).join('')}${storyBtn(s)}</div></div>`:''}
-  ${canTell(s.n)?`<label class="rd">🎙 Pembaca arti dan tafsir <select id="rd">${readerOpts()}</select><span class="note">${narrated('a',s.n)?'Suara pendongeng dibuat dengan komputer.':'Surat ini dibacakan oleh suara HP.'}</span></label>`:''}
+  ${canTell(s.n)?'<p class="note">Suara pembaca arti dan tafsir dibuat dengan komputer.</p>':''}
   <div class="ctrl">
   <button class="btn tog" id="ml" aria-pressed="${M.lat}">Latin</button><span class="note">Ayat ${M.i+1} dari ${s.v.length}</span></div>
   <div class="ayah cur"><p class="ar"><span class="nb">${a+1}</span>${esc(v[0])}</p>${M.lat?`<div class="tr">${esc(v[1])}</div>`:''}</div>
@@ -572,7 +564,6 @@ function mean(s,pn){
  const step=d=>{stopAu();show(M.i+d)};
  const show=i=>{if(!pn.isConnected)return false;M.i=i;M.open=false;mean(s,pn);pn.scrollIntoView({block:'start',behavior:'smooth'})};
  on('mp',()=>play(s.n,a+1,1));on('sa',()=>{speak(v[2],()=>mark(),{k:'a',n:s.n,a:a+1});mark('arti')});
- const rd=pn.querySelector('#rd');if(rd)rd.onchange=()=>{const[tone,...x]=rd.value.split('|');stopAu();P.tell=rd.value?{k:'hp',tone,v:x.join('|')}:{};save();speak(v[2],()=>mark(),{k:'a',n:s.n,a:a+1});mark('arti')};
  const full=()=>{if(pn.isConnected&&!M.open){M.open=true;mean(s,pn)}};      // the whole text on screen while it is read
  on('sf',()=>{stopAu();const my=TOK;loadTafsir(s.n).then(()=>{if(my!==TOK)return;full();speak(TF[s.n][a],()=>mark(),{k:'t',n:s.n,a:a+1});mark('tafsir')},()=>toast('Tafsir belum bisa dibuka. Cek internet, lalu coba lagi.'))});
  // neighbouring ayat can share one tafsir: tell it once, after the last of them
