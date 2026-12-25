@@ -291,12 +291,15 @@ function narClip({k,n,a}){const c=NAR[k][n],id=k+n+':'+a;let j=NB.get(id);
 const narAhead=at=>{if(narrated(at.k,at.n))narClip(at).catch(()=>{})};
 const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 const canTell=n=>TTS||!!narrated('a',n);
-const idVoices=()=>TTS?speechSynthesis.getVoices().filter(v=>/^(id|in)([-_]|$)/i.test(v.lang)):[];
+/* a phone may list one voice several times under the same name: that is still one voice */
+const idVoices=()=>{const seen=new Set();return TTS?speechSynthesis.getVoices().filter(v=>/^(id|in)([-_]|$)/i.test(v.lang)&&!seen.has(vid(v))&&seen.add(vid(v))):[]};
 /* natural and male voices first */
 const rank=v=>(/natural|neural|enhanced|premium|wavenet/i.test(v.name)?4:0)+(/\b(ardi|andika|male|pria|laki)\b/i.test(v.name)?3:0)+(v.localService===(navigator.onLine===false)?1:0);      // online voices sound better, but need internet
+/* P.pembaca: choice where the narrator exists ('' = narrator); P.hp: choice in the other surahs, so it never switches the narrator off */
+const pick=()=>(NAR.a[V.n]?P.pembaca:P.hp)||P.hp||'hp';
 const vid=v=>v.voiceURI||v.name;
 const idVoice=()=>{const all=TTS?speechSynthesis.getVoices():[],id=idVoices().sort((a,b)=>rank(b)-rank(a));
- return{none:all.length>0&&!id.length,v:P.pembaca&&id.find(v=>vid(v)===P.pembaca)||id[0]}};
+ return{none:all.length>0&&!id.length,v:id.find(v=>vid(v)===pick())||id[0]}};
 if(TTS)speechSynthesis.getVoices();                // the list loads in the background
 /* what looks right on paper but is read badly: brackets, Arabic transliteration marks, dashes around an aside, citations */
 const PLAIN={'ā':'a','Ā':'A','ī':'i','Ī':'I','ū':'u','Ū':'U','ṣ':'s','Ṣ':'S','ḥ':'h','Ḥ':'H','ṭ':'t','Ṭ':'T','ẓ':'z','ḍ':'d','ṡ':'s','Ṡ':'S','ż':'z','Ż':'Z'};
@@ -329,7 +332,7 @@ function tale(text,base=.88){
 let UTT=null;                                      // a live reference, or Chrome may drop the end event
 /* at={k:'a'|'t',n,a}: which narration belongs to this text */
 function speakRaw(text,done,at){
- if(at&&narrated(at.k,at.n))return sound(narClip(at),1,done,()=>deviceRaw(text,done));
+ if(at&&narrated(at.k,at.n))return sound(narClip(at),1,done,()=>{toast('Pendongeng belum bisa diambil dari internet, jadi dibacakan suara HP.');deviceRaw(text,done)});
  deviceRaw(text,done);
 }
 function deviceRaw(text,done){
@@ -338,7 +341,7 @@ function deviceRaw(text,done){
  if(!TTS)return fail('Suara arti belum bisa diputar di perangkat ini.');
  const{none,v}=idVoice();
  if(none)return fail('HP ini belum punya suara bahasa Indonesia. Pasang lewat pengaturan Text-to-speech (suara Google), lalu buka lagi aplikasinya.');
- const q=tale(text,v&&rank(v)>3?.95:.88);let slow;      // a little deeper; more than this sounds like a machine
+ const q=tale(text,pick()==='hp2'?1.1:v&&rank(v)>3?.95:.82);let slow;      // a little deeper; more than this sounds like a machine
  const nx=()=>{if(my!==TOK)return;if(!q.length){if(done)done();return}
   const p=q.shift(),u=UTT=new SpeechSynthesisUtterance(p.x);u.lang='id-ID';if(v)u.voice=v;u.rate=p.rate;u.pitch=p.pitch;
   clearTimeout(slow);slow=setTimeout(()=>fail('Suara arti belum bisa diputar di perangkat ini.'),9000);
@@ -351,10 +354,14 @@ function deviceRaw(text,done){
 const speak=(text,done,at)=>{stopAu();speakRaw(text,done,at)};
 /* choice of the device's Indonesian voices */
 const HELLO='Assalamualaikum. Yuk, duduk yang manis! Hari ini, kita akan mendengarkan sebuah kisah yang indah. Sudah siap?';
-const voiceOpts=()=>{const vs=idVoices().sort((a,b)=>rank(b)-rank(a));
- return`<option value="">🌐 Pendongeng (internet)</option>`+(TTS?`<option value="hp" ${P.pembaca==='hp'?'selected':''}>📱 Suara HP</option>`:'')+(vs.length>1?vs:[]).map((v,i)=>`<option value="${esc(vid(v))}" ${vid(v)===P.pembaca?'selected':''}>📱 Suara HP ${i+1}: ${esc(v.name.replace(/^(Microsoft|Google|Android)\s+/,'').slice(0,34))}</option>`).join('')};
-const voiceTip=()=>{const vs=idVoices(),hp=!vs.length?'Suara Indonesia belum terlihat di HP ini. Pasang di Setelan HP, bagian Text-to-speech.':'Tidak ada file audio yang diunduh.'+(vs.length>1?'':' Suara HP lain biasanya bisa dipilih di Setelan HP, bagian Text-to-speech.');
- return P.pembaca?hp:NAR.a[V.n]?'ℹ️ Memakai internet: file audio diunduh setiap kali diputar, rata-rata 30 KB per bacaan (tafsir panjang bisa 200 KB). File tidak disimpan di aplikasi. Suaranya buatan komputer. Tanpa internet, dibacakan suara HP.'
+/* the narrator is offered only where it exists, so that every line in the list really sounds different */
+const voiceOpts=()=>{const vs=idVoices().sort((a,b)=>rank(b)-rank(a)),has=!!NAR.a[V.n];let cur=has&&!P.pembaca?'':pick();
+ if(cur&&vs.length>1&&!vs.some(v=>vid(v)===cur))cur=vid(vs[0]);if(cur&&vs.length<2&&cur!=='hp2')cur='hp';
+ const o=(v,l,off)=>`<option value="${esc(v)}" ${v===cur?'selected':''} ${off?'disabled':''}>${esc(l)}</option>`;
+ return o('',has?'🌐 Pendongeng (internet)':'🌐 Pendongeng: belum ada di surat ini',!has)+(!TTS?'':vs.length>1?vs.map((v,i)=>o(vid(v),`📱 Suara HP ${i+1}: ${v.name.replace(/^(Microsoft|Google|Android)\s+/,'').slice(0,34)}`)).join('')
+  :o('hp','📱 Suara HP, nada berat')+o('hp2','📱 Suara HP, nada biasa'))};
+const voiceTip=()=>{const vs=idVoices(),hp=!vs.length?'Suara Indonesia belum terlihat di HP ini. Pasang di Setelan HP, bagian Text-to-speech.':'Tidak ada file audio yang diunduh.'+(vs.length>1?'':' HP ini hanya memberi satu suara Indonesia ke aplikasi. Untuk menggantinya, buka Setelan HP, bagian Text-to-speech.');
+ return P.pembaca&&NAR.a[V.n]?hp:NAR.a[V.n]?'ℹ️ Memakai internet: file audio diunduh setiap kali diputar, rata-rata 30 KB per bacaan (tafsir panjang bisa 200 KB). File tidak disimpan di aplikasi. Suaranya buatan komputer. Tanpa internet, dibacakan suara HP.'
   :'Pendongeng baru ada untuk Al-Fatihah dan surat 78 sampai 114. Surat ini dibacakan suara HP, tanpa unduhan audio untuk arti dan tafsir.'};
 const voiceBox=()=>`<div class="mbox rd"><h4>🎙 Suara pembaca</h4><div class="ctrl"><select id="rd" aria-label="Suara pembaca arti dan tafsir">${voiceOpts()}</select><button class="btn" id="rt">▶ Coba dengar</button></div><p class="note" id="rn">${voiceTip()}</p></div>`;
 if(TTS&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{const e=document.querySelector('#rd');if(e){e.innerHTML=voiceOpts();document.querySelector('#rn').textContent=voiceTip()}});
@@ -614,7 +621,7 @@ function mean(s,pn){
  // neighbouring ayat can share one tafsir: tell it once, after the last of them
  const tale=i=>loadTafsir(s.n).then(()=>{const x=TF[s.n],k=s.o+i;if(i+1<s.v.length&&x[k+1]===x[k]&&s.v[i+1][0]!==s.v[i][0])return '';full();return x[k]});
  on('st',stopAu);const hear=()=>narrated('a',s.n)?speak(v[2],null,{k:'a',n:s.n,a:a+1}):speak(HELLO);on('rt',hear);
- const rd=pn.querySelector('#rd');if(rd)rd.onchange=()=>{P.pembaca=rd.value;save();pn.querySelector('#rn').textContent=voiceTip();hear()};
+ const rd=pn.querySelector('#rd');if(rd)rd.onchange=()=>{NAR.a[s.n]?P.pembaca=rd.value:P.hp=rd.value;save();pn.querySelector('#rn').textContent=voiceTip();hear()};
  pn.querySelectorAll('[data-tale]').forEach(b=>b.onclick=()=>{const k=b.dataset.tale;stopAu();story(s,M.i,show,k==='arti'?null:tale,k!=='tafsir')});on('ml',()=>{M.lat=!M.lat;mean(s,pn)});on('more',()=>{M.open=true;mean(s,pn)});
  on('mv',()=>step(-1));on('mx',()=>step(1));
  on('mf',()=>{M.i=0;give(s.key,'mean',1);go({view:'res',n:s.n,p:s.part,mode:'mean',got:1,max:1})});
