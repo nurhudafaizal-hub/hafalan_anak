@@ -1,4 +1,4 @@
-const CACHE = 'quran-v11';        // app shell + text; bump on every release
+const CACHE = 'quran-v12';        // app shell + text; bump on every release
 const AUDIO = 'audio-lokal-v1';  // bundled recitation (Al-Fatihah + Juz 'Amma); survives releases
 const VAULT = 'murattal-v1';     // recitation the user saved from the surah page; never deleted here
 const TAFSIR = 'tafsir-v1';      // about 2 MB of text; bump only when the tafsir itself changes
