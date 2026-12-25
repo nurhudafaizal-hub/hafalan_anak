@@ -1,4 +1,4 @@
-# لعبة حافظ القرآن (Permainan Hafidz Qur'an)
+# Permainan Hafidz Qur'an
 
 Game hafalan Al-Qur'an untuk anak: 114 surat (30 juz), dengan audio murattal dan transliterasi latin.
 Bisa dipasang ke layar utama HP. Semua teks, serta suara Al-Fatihah dan Juz 'Amma, bisa dipakai offline setelah dibuka sekali.

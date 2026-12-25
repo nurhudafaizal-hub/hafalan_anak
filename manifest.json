@@ -1,6 +1,6 @@
 {
-  "name": "لعبة حافظ القرآن",
-  "short_name": "حافظ القرآن",
+  "name": "Permainan Hafidz Qur'an",
+  "short_name": "Hafidz Qur'an",
   "description": "Permainan Hafidz Qur'an: game hafalan Al-Qur'an untuk anak: 114 surat, 30 juz, dengan audio murattal dan latin.",
   "start_url": "./index.html",
   "scope": "./",

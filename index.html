@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لعبة حافظ القرآن</title>
+<title>Permainan Hafidz Qur'an</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="حافظ القرآن">
+<meta name="apple-mobile-web-app-title" content="Hafidz Qur'an">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pn{scroll-margin-top:76px}
 /* hero */
 .hero{padding:26px 0 6px;text-align:center}
-.hero .nm{font-family:"Amiri Quran","Amiri",serif;direction:rtl;font-size:clamp(42px,10vw,76px);line-height:1.75;margin:0 0 10px;color:var(--pri2);font-weight:400}
+.hero .nm{font-size:clamp(36px,9vw,64px);line-height:1.1;margin:0 0 12px;color:var(--pri2);font-weight:800;text-wrap:balance}
 .hero h2{font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0 0 6px;font-weight:800}
 .hero p{margin:0 auto 18px;color:var(--soft);max-width:44ch}
 .cta{background:var(--pri);color:#fff;border-radius:18px;padding:12px 24px;font-weight:800;font-size:19px;box-shadow:0 5px 0 var(--pri2);margin-bottom:28px}
@@ -439,7 +439,7 @@ function home(){
   <span class="mt">${range} · ${esc(s.id)}</span>
   <span class="bar"><i style="width:${Math.round(st/max*100)}%"></i></span><span class="mt"><span class="star">★</span> ${st}/${max}</span></button>`};
  app.innerHTML=`<section class="hero"><div class="wrap">
-  <p class="nm" lang="ar">لعبة حافظ القرآن</p>
+  <p class="nm">Permainan Hafidz Qur'an</p>
   <h2>Yuk, hafalan sambil bermain!</h2>
   <p>Seluruh Al-Qur'an, 30 juz. Mulai dari surat terpendek, sedikit demi sedikit setiap hari.</p>
   <button class="cta" id="cta">${started?'Lanjutkan':'Mulai'}: ${esc(partName(cur.n,cur.p))} ›</button>
