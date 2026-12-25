@@ -42,6 +42,8 @@ header.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mbox h4{margin:0 0 4px;font-size:17px;line-height:1.2}
 .mbox p{margin:0;max-width:68ch}.mbox.arti p{font-size:19px;font-weight:500}
 .tfx.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.tales .ctrl{margin:0}
+.mbox .btn.run{background:var(--coral2);margin:0}
 .mbox .btn{background:var(--card);margin-top:10px}
 .opt.idt{text-align:start;padding:12px 16px}
 #pn{scroll-margin-top:76px}
@@ -296,13 +298,14 @@ const speak=(text,done)=>{stopAu();speakRaw(text,done)};
 /* story mode: each ayah, its meaning and, on the tafsir page, its tafsir, to the end of the unit.
    show(i) puts ayah i on screen and returns false once the page is gone; tafsir(i) gives a promise of the text, or '' */
 const TAIL=600;    // wait after the recitation: phones report the end before the last sound has left the speaker, and the voice would cut it off
-const storyText=()=>STORY?'■ Berhenti':V.mode==='mean'&&M.tale?'📖 Cerita: ayat, arti, tafsir':'📖 Cerita: ayat + arti';
+const storyText=()=>STORY?'■ Berhenti':'📖 Cerita: ayat + arti';
+const TALES=[['arti','Ayat + arti'],['tafsir','Ayat + tafsir'],['full','Lengkap: ayat, arti, tafsir']];   // the menu on the tafsir page; there #st is only the stop button
 const storyCls=()=>'btn '+(STORY?'run':'pri');     // the stop button floats, so it stays in reach
-const storyLabel=()=>{const b=document.querySelector('#st');if(b){b.textContent=storyText();b.className=storyCls()}if(!STORY)mark()};
-const storyBtn=s=>TTS&&canPlay(s.n)?`<button class="${storyCls()}" id="st">${storyText()}</button>`:'';
+const storyLabel=()=>{const b=document.querySelector('#st');if(b){b.textContent=storyText();b.className=storyCls();b.hidden=!STORY&&V.mode==='mean'}if(!STORY)mark()};
+const storyBtn=s=>TTS&&canPlay(s.n)?`<button class="${storyCls()}" id="st" ${!STORY&&V.mode==='mean'?'hidden':''}>${storyText()}</button>`:'';
 const mark=k=>{document.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));const e=k&&document.querySelector('.mbox.'+k);if(e){e.classList.add('now');e.scrollIntoView({block:'nearest',behavior:'smooth'})}};
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
-function story(s,from,show,tafsir){
+function story(s,from,show,tafsir,arti=true){
  if(STORY)return stopAu();
  stopAu();
  if(idVoice().none)return speakRaw('');            // explains what is missing
@@ -313,7 +316,7 @@ function story(s,from,show,tafsir){
  const tell=()=>{if(!tafsir)return next();
   tafsir(i).then(x=>{if(STORY!==me)return;if(!x)return next();mark('tafsir');speakRaw(x,next)},()=>{if(STORY===me){toast('Tafsir belum bisa dibuka. Cek internet.');next()}})};
  const nx=()=>{if(i>=s.v.length)return stopAu();if(show(i)===false)return stopAu();
-  playRaw(s.n,s.o+i+1,1,()=>later(()=>{mark('arti');speakRaw(s.v[i][2],()=>later(tell,400))},TAIL));
+  playRaw(s.n,s.o+i+1,1,()=>later(()=>{if(!arti)return tell();mark('arti');speakRaw(s.v[i][2],()=>later(tell,400))},TAIL));
   if(i+1<s.v.length)ahead(s.n,s.o+i+2)};
  nx();storyLabel();
  // iPhone only: allow speech from this tap on. Elsewhere this could interrupt the recitation.
@@ -516,7 +519,7 @@ function learn(s,pn){
 }
 
 /* ---- arti & tafsir: one ayah at a time ---- */
-let M={i:0,open:false,lat:false,tale:true};
+let M={i:0,open:false,lat:false};
 function mean(s,pn){
  if(M.k!==s.key)M={...M,k:s.key,i:0,open:false};
  const v=s.v[M.i],a=s.o+M.i,last=M.i===s.v.length-1,tf=TF[s.n];
@@ -526,7 +529,9 @@ function mean(s,pn){
   const long=x.length>320&&!M.open;
   body=`<p class="tfx ${long?'cut':''}">${esc(x)}</p>${long?'<button class="btn" id="more">Baca selengkapnya</button>':''}`}
  pn.innerHTML=`<div class="ctrl">${canPlay(s.n)?`<button class="btn pri" id="mp">▶ Dengar ayat ${a+1}</button>`:''}${TTS?'<button class="btn" id="sa">🗣 Dengar arti</button><button class="btn" id="sf">🗣 Dengar tafsir</button>':''}</div>
-  <div class="ctrl">${storyBtn(s)}${TTS&&canPlay(s.n)?`<button class="btn tog" id="mt" aria-pressed="${M.tale}">Tafsir ikut dibacakan</button>`:''}
+  ${TTS&&canPlay(s.n)?`<div class="mbox tales"><h4>📖 Cerita</h4><p class="note">Diputar berurutan sampai ayat terakhir. Pilih yang ingin didengar:</p>
+   <div class="ctrl">${TALES.map(([k,x])=>`<button class="btn" data-tale="${k}">▶ ${x}</button>`).join('')}${storyBtn(s)}</div></div>`:''}
+  <div class="ctrl">
   <button class="btn tog" id="ml" aria-pressed="${M.lat}">Latin</button><span class="note">Ayat ${M.i+1} dari ${s.v.length}</span></div>
   <div class="ayah cur"><p class="ar"><span class="nb">${a+1}</span>${esc(v[0])}</p>${M.lat?`<div class="tr">${esc(v[1])}</div>`:''}</div>
   <div class="mbox arti"><h4>Arti</h4><p>${esc(v[2])}</p></div>
@@ -543,7 +548,8 @@ function mean(s,pn){
  on('sf',()=>{stopAu();const my=TOK;loadTafsir(s.n).then(()=>{if(my!==TOK)return;full();speak(TF[s.n][a],()=>mark());mark('tafsir')},()=>toast('Tafsir belum bisa dibuka. Cek internet, lalu coba lagi.'))});
  // neighbouring ayat can share one tafsir: tell it once, after the last of them
  const tale=i=>loadTafsir(s.n).then(()=>{const x=TF[s.n],k=s.o+i;if(i+1<s.v.length&&x[k+1]===x[k]&&s.v[i+1][0]!==s.v[i][0])return '';full();return x[k]});
- on('st',()=>story(s,M.i,show,M.tale?tale:null));on('mt',()=>{stopAu();M.tale=!M.tale;mean(s,pn)});on('ml',()=>{M.lat=!M.lat;mean(s,pn)});on('more',()=>{M.open=true;mean(s,pn)});
+ on('st',stopAu);
+ pn.querySelectorAll('[data-tale]').forEach(b=>b.onclick=()=>{const k=b.dataset.tale;stopAu();story(s,M.i,show,k==='arti'?null:tale,k!=='tafsir')});on('ml',()=>{M.lat=!M.lat;mean(s,pn)});on('more',()=>{M.open=true;mean(s,pn)});
  on('mv',()=>step(-1));on('mx',()=>step(1));
  on('mf',()=>{M.i=0;give(s.key,'mean',1);go({view:'res',n:s.n,p:s.part,mode:'mean',got:1,max:1})});
  if(!tf)loadTafsir(s.n).then(()=>{if(pn.isConnected)mean(s,pn)},()=>{const e=pn.querySelector('#tb');if(!e)return;
