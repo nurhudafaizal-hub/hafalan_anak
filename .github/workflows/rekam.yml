@@ -1,0 +1,47 @@
+name: Rekam arti dan tafsir
+on:
+  push:
+    branches: [rekam-suara]
+permissions:
+  contents: write
+jobs:
+  rekam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        w: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Siapkan suara dan pemeriksa
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          pip install -q sherpa-onnx==2.0.4 numpy
+          mkdir -p /tmp/m && cd /tmp/m
+          B=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          curl -fsSL --retry 5 $B/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj
+          curl -fsSL --retry 5 $B/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj
+      - name: Rekam
+        run: |
+          pids=
+          for i in 0 1 2 3; do python rekam/narasi.py /tmp/m /tmp/klip $((${{ matrix.w }} * 4 + i)) 80 & pids="$pids $!"; done
+          for p in $pids; do wait $p || exit 1; done
+      - uses: actions/upload-artifact@v4
+        with: { name: 'klip-${{ matrix.w }}', path: /tmp/klip, compression-level: 0, retention-days: 7 }
+  gabung:
+    needs: rekam
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/klip, pattern: 'klip-*', merge-multiple: true }
+      - run: python3 rekam/gabung.py /tmp/klip /tmp/suara
+      - name: Simpan di cabang suara
+        run: |
+          cd /tmp/suara && git init -q -b suara
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Rekaman arti dan tafsir surat 2 sampai 66"
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git suara
